@@ -179,11 +179,19 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DOCTORS = [
+    const DEFAULT_DOCTORS = [
       { id: 'elena', name: 'Dr. Elena Vance', specialty: 'Cardiology · 12 yrs exp' },
       { id: 'liam', name: 'Dr. Liam Patel', specialty: 'General Medicine · 9 yrs exp' },
       { id: 'priya', name: 'Dr. Priya Sharma', specialty: 'Neurology · 10 yrs exp' }
     ];
+    function getDoctors() {
+      const raw = localStorage.getItem('vitalsync_doctors');
+      if (!raw) {
+        localStorage.setItem('vitalsync_doctors', JSON.stringify(DEFAULT_DOCTORS));
+        return DEFAULT_DOCTORS;
+      }
+      return JSON.parse(raw);
+    }
     const ALL_SLOTS = ['09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:30 AM', '02:30 PM', '03:00 PM', '04:00 PM'];
 
     const DEFAULT_APPTS = [
@@ -236,8 +244,10 @@
 
     function renderDoctors() {
       const statuses = getDoctorStatuses();
+      const doctors = getDoctors();
+      if (!doctors.some(d => d.id === selectedDoctorId) && doctors.length) selectedDoctorId = doctors[0].id;
       const list = document.getElementById('doctorList');
-      list.innerHTML = DOCTORS.map(doc => {
+      list.innerHTML = doctors.map(doc => {
         const st = statuses[doc.id] || 'AVAILABLE';
         const pillCls = st === 'AVAILABLE' ? 'avail-online' : (st === 'IN_CONSULTATION' ? 'avail-busy' : 'avail-off');
         const dotCls = st === 'AVAILABLE' ? 'dot-online' : (st === 'IN_CONSULTATION' ? 'dot-busy' : 'dot-off');
@@ -291,7 +301,7 @@
     }
 
     function updateSummary() {
-      const doc = DOCTORS.find(d => d.id === selectedDoctorId);
+      const doc = getDoctors().find(d => d.id === selectedDoctorId) || getDoctors()[0];
       const dateStr = getSelectedDateStr();
       document.getElementById('summaryTitle').textContent = selectedSlot
         ? `${doc.name} · ${dateStr} at ${selectedSlot}`
@@ -312,8 +322,9 @@
         return;
       }
 
-      const doc = DOCTORS.find(d => d.id === selectedDoctorId);
-      const patientName = localStorage.getItem('vitalsync_user_name') || 'Aarav Mehta';
+      const doc = getDoctors().find(d => d.id === selectedDoctorId) || getDoctors()[0];
+      const currentUser = JSON.parse(localStorage.getItem('vitalsync_current_user') || 'null');
+      const patientName = (currentUser && currentUser.role === 'patient') ? currentUser.name : (localStorage.getItem('vitalsync_user_name') || 'Aarav Mehta');
       const reason = document.getElementById('reasonInput').value.trim() || 'Consultation';
 
       const newAppt = {

@@ -460,6 +460,7 @@
 
       <h2 class="form-title" id="formTitle">Welcome back</h2>
       <p class="form-subtitle" id="formSub">Select your clinical role to access your VitalSync portal.</p>
+      <div id="authNotice" style="display:none;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:16px;background:rgba(20,184,166,0.14);border:1px solid rgba(20,184,166,0.35);color:#2DD4BF;"></div>
 
       <span class="role-label">I am signing in as a</span>
       <div class="role-toggle">
@@ -474,15 +475,15 @@
         </div>
         <div class="field">
           <label>Email Address</label>
-          <input type="email" placeholder="elena.vance@vitalsync.health" />
+          <input type="email" id="emailInput" placeholder="elena.vance@vitalsync.health" required />
         </div>
         <div class="field">
           <label>Password</label>
-          <input type="password" placeholder="••••••••••••" />
+          <input type="password" id="passwordInput" placeholder="••••••••••••" required />
         </div>
         <div class="field register-only">
           <label>Department / Medical License ID</label>
-          <input type="text" placeholder="Cardiology · LIC-90482" />
+          <input type="text" id="deptInput" placeholder="Cardiology · LIC-90482" />
         </div>
 
         <div class="form-meta">
@@ -499,6 +500,17 @@
 
   <script>
     let currentRole = 'doctor';
+    function showNotice(msg, isErr) {
+      const el = document.getElementById('authNotice');
+      el.textContent = msg;
+      el.style.display = 'block';
+      el.style.background = isErr ? 'rgba(244,63,94,0.14)' : 'rgba(20,184,166,0.14)';
+      el.style.borderColor = isErr ? 'rgba(244,63,94,0.4)' : 'rgba(20,184,166,0.35)';
+      el.style.color = isErr ? '#FB7185' : '#2DD4BF';
+    }
+    if (new URLSearchParams(window.location.search).get('signedOut') === '1') {
+      showNotice('You have signed out safely. Sign in or create a new account.', false);
+    }
     function setMode(mode, btn) {
       document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
@@ -512,6 +524,9 @@
       currentRole = role;
       document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      document.getElementById('fullNameInput').placeholder = role === 'doctor' ? 'Dr. Elena Vance' : 'Aarav Mehta';
+      document.getElementById('emailInput').placeholder = role === 'doctor' ? 'elena.vance@vitalsync.health' : 'aarav.mehta@vitalsync.health';
+      document.getElementById('deptInput').placeholder = role === 'doctor' ? 'Cardiology · LIC-90482' : 'Blood Group O+ · Age 34';
       updateCtaLabel(document.getElementById('authFormPanel').classList.contains('is-register'));
     }
     function updateCtaLabel(isReg) {
@@ -522,8 +537,50 @@
     }
     function handleAuthSubmit(e) {
       e.preventDefault();
-      const nameVal = document.getElementById('fullNameInput').value.trim();
-      if (nameVal) localStorage.setItem('vitalsync_user_name', nameVal);
+      const isReg = document.getElementById('authFormPanel').classList.contains('is-register');
+      const email = document.getElementById('emailInput').value.trim().toLowerCase();
+      const password = document.getElementById('passwordInput').value;
+      const users = JSON.parse(localStorage.getItem('vitalsync_users') || '[]');
+
+      let activeUser;
+      if (isReg) {
+        const nameVal = document.getElementById('fullNameInput').value.trim() || (currentRole === 'doctor' ? 'Dr. New Provider' : 'New Patient');
+        const deptVal = document.getElementById('deptInput').value.trim() || (currentRole === 'doctor' ? 'General Medicine' : 'General');
+        const id = (currentRole === 'doctor' ? 'doc_' : 'pat_') + Date.now();
+        activeUser = { id, name: nameVal, email, password, role: currentRole, specialty: deptVal };
+        const filtered = users.filter(u => u.email !== email);
+        filtered.push(activeUser);
+        localStorage.setItem('vitalsync_users', JSON.stringify(filtered));
+
+        if (currentRole === 'doctor') {
+          const docs = JSON.parse(localStorage.getItem('vitalsync_doctors') || 'null') || [
+            { id: 'elena', name: 'Dr. Elena Vance', specialty: 'Cardiology · 12 yrs exp' },
+            { id: 'liam', name: 'Dr. Liam Patel', specialty: 'General Medicine · 9 yrs exp' },
+            { id: 'priya', name: 'Dr. Priya Sharma', specialty: 'Neurology · 10 yrs exp' }
+          ];
+          docs.unshift({ id, name: nameVal, specialty: deptVal });
+          localStorage.setItem('vitalsync_doctors', JSON.stringify(docs));
+          const statuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE","liam":"IN_CONSULTATION","priya":"AVAILABLE"}');
+          statuses[id] = 'AVAILABLE';
+          localStorage.setItem('vitalsync_doctor_status', JSON.stringify(statuses));
+        }
+      } else {
+        const found = users.find(u => u.email === email && u.role === currentRole);
+        if (found && found.password && found.password !== password) {
+          showNotice('Incorrect password for this registered account.', true);
+          return;
+        }
+        activeUser = found || {
+          id: currentRole === 'doctor' ? 'elena' : 'pat_default',
+          name: currentRole === 'doctor' ? 'Dr. Elena Vance' : 'Aarav Mehta',
+          email: email || (currentRole === 'doctor' ? 'elena.vance@vitalsync.health' : 'aarav.mehta@vitalsync.health'),
+          role: currentRole,
+          specialty: currentRole === 'doctor' ? 'Cardiology Department' : 'Blood Group: O+'
+        };
+      }
+
+      localStorage.setItem('vitalsync_current_user', JSON.stringify(activeUser));
+      localStorage.setItem('vitalsync_user_name', activeUser.name);
       window.location.href = currentRole === 'doctor' ? '02-doctor-dashboard.html' : '03-patient-dashboard.html';
     }
   </script>

@@ -165,13 +165,14 @@
     <header class="topbar">
       <div>
         <h1 class="page-title" id="welcomeTitle">Welcome, Aarav Mehta</h1>
-        <p class="page-sub">Patient ID: VS-PT-4092 · Blood Group: O+ · Last checkup: Dec 10, 2026</p>
+        <p class="page-sub" id="patientSub">Patient ID: VS-PT-4092 · Blood Group: O+ · Last checkup: Dec 10, 2026</p>
       </div>
       <div class="actions">
         <button class="btn-glass" onclick="toggleNotifs()">🔔 Alerts <span class="notif-count" id="notifCount">0</span></button>
         <a class="btn-glass" href="02-doctor-dashboard.html">Doctor View</a>
         <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
         <a class="btn-aurora" href="04-appointment-scheduling.html">+ Quick-Book Appointment</a>
+        <button class="btn-glass" style="border-color:rgba(244,63,94,0.35);color:#FB7185;" onclick="signOut()">Sign Out</button>
 
         <div class="notif-panel" id="notifPanel">
           <div class="notif-head">
@@ -235,8 +236,11 @@
   </main>
 
   <script>
-    const patientName = localStorage.getItem('vitalsync_user_name') || 'Aarav Mehta';
+    const currentUser = JSON.parse(localStorage.getItem('vitalsync_current_user') || 'null');
+    const patientName = (currentUser && currentUser.role === 'patient') ? currentUser.name : (localStorage.getItem('vitalsync_user_name') || 'Aarav Mehta');
+    const patientInfo = (currentUser && currentUser.role === 'patient' && currentUser.specialty) ? currentUser.specialty : 'Blood Group: O+';
     document.getElementById('welcomeTitle').textContent = `Welcome, ${patientName}`;
+    document.getElementById('patientSub').textContent = `Patient · ${patientInfo} · Active Account`;
 
     const DEFAULT_PATIENT_APPTS = [
       { id: 'pa1', patientName, doctorId: 'elena', doctorName: 'Dr. Elena Vance', specialty: 'Cardiology', date: 'Dec 16, 2026', time: '02:30 PM', reason: 'Follow-up', status: 'Confirmed' }
@@ -289,6 +293,12 @@
         .map(n => n.targetRole === 'patient' ? { ...n, read: true } : n);
       localStorage.setItem('vitalsync_notifications', JSON.stringify(all));
       renderNotifs();
+    }
+
+    function signOut() {
+      localStorage.removeItem('vitalsync_current_user');
+      localStorage.removeItem('vitalsync_user_name');
+      window.location.href = '01-auth.html?signedOut=1';
     }
 
     const statuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE","liam":"IN_CONSULTATION","priya":"AVAILABLE"}');

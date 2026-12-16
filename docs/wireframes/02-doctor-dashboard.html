@@ -179,7 +179,7 @@
     </div>
     <div class="sidebar-footer">
       <div class="avail-box">
-        <div class="avail-title">Live Availability (Dr. Elena)</div>
+        <div class="avail-title" id="availDocLabel">Live Availability</div>
         <select class="avail-select" id="availSelect" onchange="updateStatus(this.value)">
           <option value="AVAILABLE">● Available</option>
           <option value="IN_CONSULTATION">◐ In Consultation</option>
@@ -192,14 +192,15 @@
   <main class="main">
     <header class="topbar">
       <div>
-        <h1 class="page-title">Good afternoon, Dr. Elena Vance</h1>
-        <p class="page-sub">Cardiology Department · Live queue &amp; booking notifications</p>
+        <h1 class="page-title" id="docGreeting">Good afternoon, Dr. Elena Vance</h1>
+        <p class="page-sub" id="docSub">Cardiology Department · Live queue &amp; booking notifications</p>
       </div>
       <div class="top-actions">
         <span class="status-pill" id="liveBadge"><span class="pulse-dot"></span> Available · Live</span>
         <button class="btn-glass" onclick="toggleNotifs()">🔔 Alerts <span class="notif-count" id="notifCount">0</span></button>
         <a class="btn-glass" href="03-patient-dashboard.html">Patient View</a>
         <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+        <button class="btn-glass" style="border-color:rgba(244,63,94,0.35);color:#FB7185;" onclick="signOut()">Sign Out</button>
 
         <div class="notif-panel" id="notifPanel">
           <div class="notif-head">
@@ -307,9 +308,18 @@
       renderAppointments();
     }
 
+    const currentUser = JSON.parse(localStorage.getItem('vitalsync_current_user') || 'null');
+    const activeDocId = (currentUser && currentUser.role === 'doctor') ? currentUser.id : 'elena';
+    const activeDocName = (currentUser && currentUser.role === 'doctor') ? currentUser.name : 'Dr. Elena Vance';
+    const activeDocSpec = (currentUser && currentUser.role === 'doctor' && currentUser.specialty) ? currentUser.specialty : 'Cardiology Department';
+
+    document.getElementById('docGreeting').textContent = `Good afternoon, ${activeDocName}`;
+    document.getElementById('docSub').textContent = `${activeDocSpec} · Live queue & booking notifications`;
+    document.getElementById('availDocLabel').textContent = `Live Availability (${activeDocName})`;
+
     function updateStatus(val) {
       const statuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE","liam":"IN_CONSULTATION","priya":"AVAILABLE"}');
-      statuses.elena = val;
+      statuses[activeDocId] = val;
       localStorage.setItem('vitalsync_doctor_status', JSON.stringify(statuses));
       const label = val === 'AVAILABLE' ? 'Available · Live' : (val === 'IN_CONSULTATION' ? 'In Consultation' : 'Offline');
       document.getElementById('liveBadge').innerHTML = `<span class="pulse-dot"></span> ${label}`;
@@ -336,8 +346,14 @@
       renderNotifs();
     }
 
+    function signOut() {
+      localStorage.removeItem('vitalsync_current_user');
+      localStorage.removeItem('vitalsync_user_name');
+      window.location.href = '01-auth.html?signedOut=1';
+    }
+
     const savedStatuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE"}');
-    document.getElementById('availSelect').value = savedStatuses.elena || 'AVAILABLE';
+    document.getElementById('availSelect').value = savedStatuses[activeDocId] || 'AVAILABLE';
     updateStatus(document.getElementById('availSelect').value);
     renderAppointments();
     renderNotifs();
