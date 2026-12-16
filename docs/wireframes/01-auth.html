@@ -470,11 +470,11 @@
 
       <span class="role-label">I am signing in as a</span>
       <div class="role-toggle">
-        <button type="button" class="role-btn active" onclick="selectRole(this)">🩺 Doctor</button>
-        <button type="button" class="role-btn" onclick="selectRole(this)">👤 Patient</button>
+        <button type="button" class="role-btn active" onclick="selectRole(this, 'doctor')">🩺 Doctor</button>
+        <button type="button" class="role-btn" onclick="selectRole(this, 'patient')">👤 Patient</button>
       </div>
 
-      <form onsubmit="return false;">
+      <form onsubmit="handleAuthSubmit(event)">
         <div class="field register-only">
           <label>Full Name</label>
           <input type="text" placeholder="Dr. Elena Vance" />
@@ -505,6 +505,7 @@
   </main>
 
   <script>
+    let currentRole = 'doctor';
     function setMode(mode, btn) {
       document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
@@ -512,11 +513,23 @@
       const isReg = mode === 'register';
       panel.classList.toggle('is-register', isReg);
       document.getElementById('formTitle').textContent = isReg ? 'Create your account' : 'Welcome back';
-      document.getElementById('ctaBtn').textContent = isReg ? 'Create VitalSync Account →' : 'Sign In to Portal →';
+      updateCtaLabel(isReg);
     }
-    function selectRole(btn) {
+    function selectRole(btn, role) {
+      currentRole = role;
       document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      updateCtaLabel(document.getElementById('authFormPanel').classList.contains('is-register'));
+    }
+    function updateCtaLabel(isReg) {
+      const roleLabel = currentRole === 'doctor' ? 'Doctor' : 'Patient';
+      document.getElementById('ctaBtn').textContent = isReg
+        ? `Create ${roleLabel} Account →`
+        : `Sign In to ${roleLabel} Portal →`;
+    }
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      window.location.href = currentRole === 'doctor' ? '02-doctor-dashboard.html' : '03-patient-dashboard.html';
     }
   </script>
 </body>

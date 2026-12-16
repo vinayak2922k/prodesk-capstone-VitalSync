@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalSync — UI/UX Wireframes Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0B1020;
+      --glass-bg: rgba(22, 31, 58, 0.62);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-teal: #14B8A6;
+      --aurora: linear-gradient(135deg, #14B8A6 0%, #3B82F6 50%, #8B5CF6 100%);
+      --shadow: 0 18px 40px -12px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    [data-theme="light"] {
+      --bg-canvas: #F4F7FB;
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-teal: #0D9488;
+      --shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 40px 24px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; border-radius: 50%; filter: blur(120px); z-index: 0; pointer-events: none; opacity: 0.4;
+    }
+    body::before { width: 460px; height: 460px; background: radial-gradient(circle, #14B8A6, transparent 70%); top: -120px; left: -120px; }
+    body::after { width: 500px; height: 500px; background: radial-gradient(circle, #8B5CF6, transparent 70%); bottom: -140px; right: -100px; }
+
+    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
+    .header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--aurora);
+      display: grid; place-items: center; color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px;
+      box-shadow: 0 0 24px rgba(20, 184, 166, 0.4);
+    }
+    .badge {
+      padding: 5px 12px; border-radius: 9999px; font-size: 11px; font-weight: 600;
+      background: rgba(20, 184, 166, 0.16); color: #2DD4BF; border: 1px solid rgba(20, 184, 166, 0.3);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 34px; font-weight: 800;
+      letter-spacing: -0.025em; margin-bottom: 8px;
+    }
+    .subtitle { color: var(--text-secondary); font-size: 15px; max-width: 640px; line-height: 1.55; }
+
+    .theme-btn {
+      padding: 10px 16px; border-radius: 9999px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); color: var(--text-primary);
+      backdrop-filter: blur(16px); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px; border-radius: 20px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+      text-decoration: none; color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(20, 184, 166, 0.5); }
+    .card-num {
+      font-size: 12px; font-weight: 700; color: var(--accent-teal);
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px;
+    }
+    .card-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 20px; }
+    .card-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    .footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--glass-border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="brand-row">
+          <div class="logo">V</div>
+          <span class="badge">Module 2 · Interactive Wireframes</span>
+        </div>
+        <h1>VitalSync UI/UX Prototype</h1>
+        <p class="subtitle">
+          Healthcare EHR &amp; Hospital Management Dashboard — <em>Medical Glassmorphism Meets Aurora</em>.
+          Click any screen below to explore the responsive desktop &amp; mobile flows.
+        </p>
+      </div>
+      <button class="theme-btn" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">
+        ◐ Toggle Theme
+      </button>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="01-auth.html">
+        <div>
+          <div class="card-num">Screen 01 · Authentication</div>
+          <h2 class="card-title">Sign In &amp; Registration</h2>
+          <p class="card-desc">Split layout with animated aurora gradient, live ECG pulse-line motif, Doctor/Patient role toggle, and login/register tabs.</p>
+        </div>
+        <span class="card-cta">Open Auth Screen →</span>
+      </a>
+
+      <a class="card" href="02-doctor-dashboard.html">
+        <div>
+          <div class="card-num">Screen 02 · Provider Portal</div>
+          <h2 class="card-title">Doctor Dashboard</h2>
+          <p class="card-desc">Today's appointments, patient queue, pulsing live availability toggle, stat cards, weekly consultation chart, and skeleton loader.</p>
+        </div>
+        <span class="card-cta">Open Doctor Dashboard →</span>
+      </a>
+
+      <a class="card" href="03-patient-dashboard.html">
+        <div>
+          <div class="card-num">Screen 03 · Patient Portal</div>
+          <h2 class="card-title">Patient Dashboard</h2>
+          <p class="card-desc">Health summary vitals, upcoming appointments, active prescriptions, live online doctor count, and Quick-Book CTA.</p>
+        </div>
+        <span class="card-cta">Open Patient Dashboard →</span>
+      </a>
+
+      <a class="card" href="04-appointment-scheduling.html">
+        <div>
+          <div class="card-num">Screen 04 · Booking Flow</div>
+          <h2 class="card-title">Appointment Scheduling</h2>
+          <p class="card-desc">Monthly calendar, provider selector with live pulsing availability dots, and conflict-checked time slot picker.</p>
+        </div>
+        <span class="card-cta">Open Scheduling →</span>
+      </a>
+
+      <a class="card" href="05-patient-detail.html">
+        <div>
+          <div class="card-num">Screen 05 · Clinical Record</div>
+          <h2 class="card-title">Patient Detail &amp; Timeline</h2>
+          <p class="card-desc">Vertical medical history timeline, 6-month vitals trend chart, and all 4 prescription lifecycle states (Active, Completed, Expired, Cancelled).</p>
+        </div>
+        <span class="card-cta">Open Patient Detail →</span>
+      </a>
+    </main>
+
+    <footer class="footer">
+      <span>VitalSync Capstone Blueprint · Fullstack (Java 21 + Spring Boot 3 + React 18)</span>
+      <span>Responsive: 1440px Desktop &amp; 390px Mobile · Dark &amp; Light Mode</span>
+    </footer>
+  </div>
+</body>
+</html>

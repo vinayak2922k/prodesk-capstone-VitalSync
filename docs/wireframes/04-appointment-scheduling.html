@@ -122,7 +122,11 @@
         <h1 class="title">Schedule Appointment</h1>
         <p class="sub">Real-time doctor availability &amp; conflict-free slot reservation</p>
       </div>
-      <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <a class="btn-glass" href="index.html" style="text-decoration:none;">← All Screens</a>
+        <a class="btn-glass" href="03-patient-dashboard.html" style="text-decoration:none;">Patient Portal</a>
+        <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+      </div>
     </header>
 
     <section class="grid">
@@ -179,7 +183,7 @@
             <div style="font-size:13px;font-weight:600;">Dr. Elena Vance · Dec 16 at 02:30 PM</div>
             <div style="font-size:12px;color:var(--text-secondary);">Conflict check passed · 30-min consultation</div>
           </div>
-          <button class="btn-aurora">Confirm Booking →</button>
+          <button class="btn-aurora" onclick="window.location.href='03-patient-dashboard.html'">Confirm Booking →</button>
         </div>
       </div>
     </section>
