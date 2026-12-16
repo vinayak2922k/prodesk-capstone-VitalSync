@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalSync — Appointment Scheduling Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0B1020;
+      --bg-surface: #11182E;
+      --glass-bg: rgba(22, 31, 58, 0.58);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --slot-bg: rgba(15, 23, 42, 0.52);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-teal: #14B8A6;
+      --aurora: linear-gradient(135deg, #14B8A6 0%, #3B82F6 50%, #8B5CF6 100%);
+    }
+    [data-theme="light"] {
+      --bg-canvas: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --slot-bg: rgba(241, 245, 249, 0.85);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-teal: #0D9488;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 28px 32px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+    .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; }
+    .sub { color: var(--text-secondary); font-size: 13px; margin-top: 3px; }
+    .btn-glass {
+      padding: 9px 14px; border-radius: 12px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
+    .glass-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); border-radius: 18px; padding: 22px;
+    }
+    .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+
+    /* Mini Calendar */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 600; font-size: 14px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-day-name { font-size: 11px; color: var(--text-secondary); padding-bottom: 6px; font-weight: 600; }
+    .cal-cell {
+      padding: 9px 0; border-radius: 10px; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .cal-cell.muted { color: var(--text-secondary); opacity: 0.4; }
+    .cal-cell.selected { background: var(--aurora); color: #fff; font-weight: 700; box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35); }
+    .cal-cell:not(.muted):not(.selected):hover { background: var(--slot-bg); }
+
+    /* Doctor Selector */
+    .doc-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .doc-card {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 14px; border-radius: 14px; background: var(--slot-bg);
+      border: 1px solid var(--glass-border); cursor: pointer;
+    }
+    .doc-card.active { border-color: var(--accent-teal); box-shadow: 0 0 18px rgba(20, 184, 166, 0.2); }
+    .doc-name { font-weight: 600; font-size: 14px; }
+    .doc-spec { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .avail-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .avail-online { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+    .avail-busy { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .dot-online { background: #10B981; animation: pulse 2s infinite; }
+    .dot-busy { background: #F59E0B; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Slot Grid */
+    .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+    .slot {
+      padding: 12px 10px; border-radius: 12px; background: var(--slot-bg);
+      border: 1px solid var(--glass-border); text-align: center;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .slot.selected { background: var(--aurora); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35); }
+    .slot.conflict { opacity: 0.42; text-decoration: line-through; cursor: not-allowed; border-color: rgba(244, 63, 94, 0.35); }
+    .slot small { display: block; font-size: 10px; font-weight: 500; margin-top: 3px; opacity: 0.8; }
+
+    .confirm-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-top: 16px; border-top: 1px solid var(--glass-border);
+    }
+    .btn-aurora {
+      padding: 12px 22px; border: none; border-radius: 12px; background: var(--aurora);
+      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 18px 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .slots-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1 class="title">Schedule Appointment</h1>
+        <p class="sub">Real-time doctor availability &amp; conflict-free slot reservation</p>
+      </div>
+      <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+    </header>
+
+    <section class="grid">
+      <!-- Left: Calendar -->
+      <div class="glass-card">
+        <div class="cal-header">
+          <span>December 2026</span>
+          <span style="color:var(--text-secondary);font-size:12px;">◀ &nbsp; ▶</span>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day-name">Su</div><div class="cal-day-name">Mo</div><div class="cal-day-name">Tu</div>
+          <div class="cal-day-name">We</div><div class="cal-day-name">Th</div><div class="cal-day-name">Fr</div><div class="cal-day-name">Sa</div>
+          <div class="cal-cell muted">29</div><div class="cal-cell muted">30</div><div class="cal-cell">1</div><div class="cal-cell">2</div><div class="cal-cell">3</div><div class="cal-cell">4</div><div class="cal-cell">5</div>
+          <div class="cal-cell">6</div><div class="cal-cell">7</div><div class="cal-cell">8</div><div class="cal-cell">9</div><div class="cal-cell">10</div><div class="cal-cell">11</div><div class="cal-cell">12</div>
+          <div class="cal-cell">13</div><div class="cal-cell">14</div><div class="cal-cell">15</div><div class="cal-cell selected">16</div><div class="cal-cell">17</div><div class="cal-cell">18</div><div class="cal-cell">19</div>
+          <div class="cal-cell">20</div><div class="cal-cell">21</div><div class="cal-cell">22</div><div class="cal-cell">23</div><div class="cal-cell">24</div><div class="cal-cell">25</div><div class="cal-cell">26</div>
+        </div>
+      </div>
+
+      <!-- Right: Doctor & Slot Picker -->
+      <div class="glass-card">
+        <h2 class="card-title">1. Select Provider (Live Status)</h2>
+        <div class="doc-list">
+          <div class="doc-card active">
+            <div>
+              <div class="doc-name">Dr. Elena Vance</div>
+              <div class="doc-spec">Cardiology · 12 yrs exp</div>
+            </div>
+            <span class="avail-pill avail-online"><span class="dot dot-online"></span> Available</span>
+          </div>
+          <div class="doc-card">
+            <div>
+              <div class="doc-name">Dr. Liam Patel</div>
+              <div class="doc-spec">General Medicine · 9 yrs exp</div>
+            </div>
+            <span class="avail-pill avail-busy"><span class="dot dot-busy"></span> In Consultation</span>
+          </div>
+        </div>
+
+        <h2 class="card-title">2. Pick Time Slot — Dec 16, 2026</h2>
+        <div class="slots-grid">
+          <div class="slot conflict">09:00 AM<small>Booked</small></div>
+          <div class="slot">09:30 AM<small>Open</small></div>
+          <div class="slot conflict">10:00 AM<small>Booked</small></div>
+          <div class="slot">10:30 AM<small>Open</small></div>
+          <div class="slot">11:30 AM<small>Open</small></div>
+          <div class="slot selected">02:30 PM<small>Selected</small></div>
+          <div class="slot conflict">03:00 PM<small>Booked</small></div>
+          <div class="slot">04:00 PM<small>Open</small></div>
+        </div>
+
+        <div class="confirm-bar">
+          <div>
+            <div style="font-size:13px;font-weight:600;">Dr. Elena Vance · Dec 16 at 02:30 PM</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Conflict check passed · 30-min consultation</div>
+          </div>
+          <button class="btn-aurora">Confirm Booking →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

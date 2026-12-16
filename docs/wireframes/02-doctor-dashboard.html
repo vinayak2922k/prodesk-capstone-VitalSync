@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalSync — Doctor Dashboard Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0B1020;
+      --bg-surface: #11182E;
+      --glass-bg: rgba(22, 31, 58, 0.58);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --row-bg: rgba(15, 23, 42, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-teal: #14B8A6;
+      --accent-violet: #8B5CF6;
+      --aurora: linear-gradient(135deg, #14B8A6 0%, #3B82F6 50%, #8B5CF6 100%);
+      --shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    [data-theme="light"] {
+      --bg-canvas: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --row-bg: rgba(241, 245, 249, 0.8);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-teal: #0D9488;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--glass-border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; padding: 0 8px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--aurora); display: grid; place-items: center;
+      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      box-shadow: 0 0 20px rgba(20, 184, 166, 0.35);
+    }
+    .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px; }
+
+    .nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: 12px;
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .nav-item.active {
+      background: var(--aurora); color: #fff; font-weight: 600;
+      box-shadow: 0 8px 20px -6px rgba(20, 184, 166, 0.45);
+    }
+    .nav-item:not(.active):hover { background: var(--row-bg); color: var(--text-primary); }
+
+    .sidebar-footer { display: flex; flex-direction: column; gap: 12px; }
+    .avail-box {
+      padding: 14px; border-radius: 14px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+    }
+    .avail-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 8px; }
+    .avail-select {
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      background: var(--row-bg); border: 1px solid var(--glass-border);
+      color: var(--text-primary); font-size: 13px; font-weight: 600;
+    }
+
+    /* Main Content */
+    .main { padding: 28px 32px; max-width: 1220px; width: 100%; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 26px; gap: 16px; flex-wrap: wrap;
+    }
+    .page-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-sub { color: var(--text-secondary); font-size: 13px; margin-top: 3px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #10B981; font-size: 12px; font-weight: 600;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #10B981;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .btn-glass {
+      padding: 9px 14px; border-radius: 12px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px;
+    }
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .glass-card:hover { transform: translateY(-3px); border-color: rgba(20, 184, 166, 0.42); }
+    .stat-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+    .stat-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; margin: 8px 0 4px; }
+    .stat-delta { font-size: 12px; color: #10B981; font-weight: 600; }
+
+    /* Two-column Workspace */
+    .workspace-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; }
+    .badge {
+      padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge-confirmed { background: rgba(20, 184, 166, 0.16); color: #2DD4BF; }
+    .badge-waiting { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+    .badge-completed { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+
+    .appt-list { display: flex; flex-direction: column; gap: 10px; }
+    .appt-row {
+      display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 14px;
+      padding: 13px 14px; border-radius: 12px; background: var(--row-bg);
+      border: 1px solid var(--glass-border);
+    }
+    .appt-time { font-weight: 700; font-size: 13px; color: var(--accent-teal); }
+    .appt-name { font-weight: 600; font-size: 14px; }
+    .appt-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Weekly Chart */
+    .chart-bars {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
+      align-items: end; height: 180px; padding-top: 16px;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+    .bar {
+      width: 100%; max-width: 30px; border-radius: 8px 8px 4px 4px;
+      background: var(--aurora); transition: opacity 0.2s ease;
+    }
+    .bar:hover { opacity: 0.85; }
+    .bar-day { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
+
+    .queue-section { margin-top: 20px; }
+    .skeleton-line {
+      height: 12px; border-radius: 999px; margin-top: 10px;
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; padding-bottom: 74px; }
+      .sidebar {
+        position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto;
+        flex-direction: row; padding: 10px 14px; z-index: 30;
+        border-right: none; border-top: 1px solid var(--glass-border);
+      }
+      .brand, .sidebar-footer { display: none; }
+      .nav { flex-direction: row; width: 100%; justify-content: space-around; }
+      .nav-item { padding: 8px 10px; font-size: 12px; }
+      .main { padding: 20px 16px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .appt-row { grid-template-columns: 1fr auto; }
+      .appt-time { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">V</div>
+        <span class="brand-name">VitalSync</span>
+      </div>
+      <nav class="nav">
+        <a class="nav-item active" href="#">Overview</a>
+        <a class="nav-item" href="#">Appointments</a>
+        <a class="nav-item" href="#">Patients</a>
+        <a class="nav-item" href="#">Prescriptions</a>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <div class="avail-box">
+        <div class="avail-title">Live Availability</div>
+        <select class="avail-select">
+          <option>● Available</option>
+          <option>◐ In Consultation</option>
+          <option>○ Offline</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Good afternoon, Dr. Elena Vance</h1>
+        <p class="page-sub">Cardiology Department · Tuesday, Dec 16 · 14 appointments scheduled</p>
+      </div>
+      <div class="top-actions">
+        <span class="status-pill"><span class="pulse-dot"></span> Online · Broadcasting</span>
+        <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="glass-card">
+        <div class="stat-label">Today's Appointments</div>
+        <div class="stat-val">14</div>
+        <div class="stat-delta">4 completed · 10 remaining</div>
+      </article>
+      <article class="glass-card">
+        <div class="stat-label">Waiting Queue</div>
+        <div class="stat-val">3</div>
+        <div class="stat-delta">Avg wait: 8 mins</div>
+      </article>
+      <article class="glass-card">
+        <div class="stat-label">Active Prescriptions</div>
+        <div class="stat-val">42</div>
+        <div class="stat-delta">2 expiring this week</div>
+      </article>
+      <article class="glass-card">
+        <div class="stat-label">Conflict Alerts</div>
+        <div class="stat-val">0</div>
+        <div class="stat-delta">100% slot integrity</div>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="glass-card">
+        <div class="card-head">
+          <h2 class="card-title">Today's Appointments &amp; Patient Queue</h2>
+          <span class="badge badge-confirmed">Live Sync</span>
+        </div>
+        <div class="appt-list">
+          <div class="appt-row">
+            <span class="appt-time">02:30 PM</span>
+            <div>
+              <div class="appt-name">Aarav Mehta</div>
+              <div class="appt-meta">Follow-up · Hypertension &amp; ECG Review</div>
+            </div>
+            <span class="badge badge-waiting">In Queue</span>
+          </div>
+          <div class="appt-row">
+            <span class="appt-time">03:00 PM</span>
+            <div>
+              <div class="appt-name">Sophia Chen</div>
+              <div class="appt-meta">Initial Consult · Palpitations</div>
+            </div>
+            <span class="badge badge-confirmed">Confirmed</span>
+          </div>
+          <div class="appt-row">
+            <span class="appt-time">03:30 PM</span>
+            <div>
+              <div class="appt-name">Marcus Johnson</div>
+              <div class="appt-meta">Prescription Renewal · Atorvastatin</div>
+            </div>
+            <span class="badge badge-confirmed">Confirmed</span>
+          </div>
+          <div class="appt-row">
+            <span class="appt-time">01:30 PM</span>
+            <div>
+              <div class="appt-name">Priya Nair</div>
+              <div class="appt-meta">Routine Vitals · Lipid Panel</div>
+            </div>
+            <span class="badge badge-completed">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-head">
+          <h2 class="card-title">Weekly Consultation Load</h2>
+          <span class="stat-label">68 total</span>
+        </div>
+        <div class="chart-bars">
+          <div class="bar-col"><div class="bar" style="height:58%"></div><span class="bar-day">Mon</span></div>
+          <div class="bar-col"><div class="bar" style="height:82%"></div><span class="bar-day">Tue</span></div>
+          <div class="bar-col"><div class="bar" style="height:68%"></div><span class="bar-day">Wed</span></div>
+          <div class="bar-col"><div class="bar" style="height:92%"></div><span class="bar-day">Thu</span></div>
+          <div class="bar-col"><div class="bar" style="height:74%"></div><span class="bar-day">Fri</span></div>
+          <div class="bar-col"><div class="bar" style="height:40%"></div><span class="bar-day">Sat</span></div>
+          <div class="bar-col"><div class="bar" style="height:18%; opacity:0.45"></div><span class="bar-day">Sun</span></div>
+        </div>
+
+        <div class="queue-section">
+          <div class="stat-label">Next Syncing Lab Batch (Skeleton Preview)</div>
+          <div class="skeleton-line" style="width: 88%;"></div>
+          <div class="skeleton-line" style="width: 62%;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

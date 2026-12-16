@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalSync — Patient Detail &amp; Medical Timeline Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0B1020;
+      --glass-bg: rgba(22, 31, 58, 0.58);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --row-bg: rgba(15, 23, 42, 0.5);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-teal: #14B8A6;
+      --accent-violet: #8B5CF6;
+      --aurora: linear-gradient(135deg, #14B8A6 0%, #3B82F6 50%, #8B5CF6 100%);
+    }
+    [data-theme="light"] {
+      --bg-canvas: #F4F7FB;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --row-bg: rgba(241, 245, 249, 0.85);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-teal: #0D9488;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 28px 32px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+    .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; }
+    .sub { color: var(--text-secondary); font-size: 13px; margin-top: 4px; }
+    .btn-glass {
+      padding: 9px 14px; border-radius: 12px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    .layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+    .glass-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); border-radius: 18px; padding: 22px;
+    }
+    .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+
+    /* Vertical Medical History Timeline */
+    .timeline { position: relative; padding-left: 26px; display: flex; flex-direction: column; gap: 18px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+      background: linear-gradient(180deg, #14B8A6, #8B5CF6);
+      border-radius: 99px;
+    }
+    .tl-item {
+      position: relative; padding: 15px 16px; border-radius: 14px;
+      background: var(--row-bg); border: 1px solid var(--glass-border);
+    }
+    .tl-item::before {
+      content: ""; position: absolute; left: -24px; top: 18px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent-teal); box-shadow: 0 0 12px rgba(20, 184, 166, 0.6);
+    }
+    .tl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .tl-date { font-size: 12px; font-weight: 600; color: var(--accent-teal); }
+    .tl-doc { font-size: 12px; color: var(--text-secondary); }
+    .tl-diag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .tl-notes { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .tl-vitals { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--text-primary); }
+
+    /* Prescriptions with all 4 states */
+    .rx-list { display: flex; flex-direction: column; gap: 10px; }
+    .rx-card {
+      padding: 13px 14px; border-radius: 14px; background: var(--row-bg);
+      border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .rx-name { font-weight: 600; font-size: 14px; }
+    .rx-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .badge { padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .rx-active { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+    .rx-completed { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+    .rx-expired { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+    .rx-cancelled { background: rgba(244, 63, 94, 0.16); color: #FB7185; }
+
+    /* Vitals Chart */
+    .vitals-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .vitals-svg { width: 100%; height: 170px; }
+
+    @media (max-width: 900px) {
+      body { padding: 18px 16px; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1 class="title">Aarav Mehta · Medical Record</h1>
+        <p class="sub">Patient ID: VS-PT-4092 · Age 34 · Blood Group O+ · Allergies: Penicillin</p>
+      </div>
+      <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+    </header>
+
+    <section class="layout">
+      <!-- Vertical Medical History Timeline -->
+      <div class="glass-card">
+        <h2 class="card-title">Medical History Timeline</h2>
+        <div class="timeline">
+          <article class="tl-item">
+            <div class="tl-head">
+              <span class="tl-date">Dec 10, 2026</span>
+              <span class="tl-doc">Dr. Elena Vance · Cardiology</span>
+            </div>
+            <div class="tl-diag">Essential Hypertension — Follow-Up</div>
+            <p class="tl-notes">Blood pressure well controlled on Lisinopril 10mg. Continue current regimen and monitor home readings.</p>
+            <div class="tl-vitals">BP: 118/76 mmHg · HR: 68 bpm · SpO2: 99%</div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-head">
+              <span class="tl-date">Oct 18, 2026</span>
+              <span class="tl-doc">Dr. Liam Patel · General Medicine</span>
+            </div>
+            <div class="tl-diag">Annual Lipid Panel &amp; Metabolic Screen</div>
+            <p class="tl-notes">LDL slightly elevated at 134 mg/dL. Initiated low-dose Atorvastatin and dietary counseling.</p>
+            <div class="tl-vitals">BP: 124/80 mmHg · HR: 72 bpm · Temp: 98.4°F</div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-head">
+              <span class="tl-date">Jul 04, 2026</span>
+              <span class="tl-doc">Dr. Elena Vance · Cardiology</span>
+            </div>
+            <div class="tl-diag">Baseline 12-Lead ECG Evaluation</div>
+            <p class="tl-notes">Normal sinus rhythm, no ST-T wave abnormalities detected.</p>
+            <div class="tl-vitals">BP: 128/82 mmHg · HR: 74 bpm · SpO2: 98%</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right Stack: Vitals Chart + Prescription States -->
+      <div class="stack">
+        <div class="glass-card">
+          <h2 class="card-title">Vitals Trend (6 Months)</h2>
+          <div class="vitals-legend">
+            <span><span class="legend-dot" style="background:#14B8A6;"></span>Systolic BP (mmHg)</span>
+            <span><span class="legend-dot" style="background:#8B5CF6;"></span>Heart Rate (bpm)</span>
+          </div>
+          <svg class="vitals-svg" viewBox="0 0 400 160">
+            <defs>
+              <linearGradient id="bpArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#14B8A6" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M20,46 L110,54 L200,64 L290,72 L380,80 L380,145 L20,145 Z" fill="url(#bpArea)" />
+            <polyline fill="none" stroke="#14B8A6" stroke-width="3" stroke-linecap="round" points="20,46 110,54 200,64 290,72 380,80" />
+            <polyline fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="5,4" stroke-linecap="round" points="20,104 110,98 200,108 290,112 380,116" />
+          </svg>
+        </div>
+
+        <div class="glass-card">
+          <h2 class="card-title">Prescriptions (All Lifecycle States)</h2>
+          <div class="rx-list">
+            <div class="rx-card">
+              <div>
+                <div class="rx-name">Lisinopril · 10 mg</div>
+                <div class="rx-meta">Once daily · Ends Jan 15, 2027</div>
+              </div>
+              <span class="badge rx-active">Active</span>
+            </div>
+            <div class="rx-card">
+              <div>
+                <div class="rx-name">Azithromycin · 500 mg</div>
+                <div class="rx-meta">5-day course · Finished Aug 12, 2026</div>
+              </div>
+              <span class="badge rx-completed">Completed</span>
+            </div>
+            <div class="rx-card">
+              <div>
+                <div class="rx-name">Cetirizine · 10 mg</div>
+                <div class="rx-meta">PRN · Validity ended Sep 30, 2026</div>
+              </div>
+              <span class="badge rx-expired">Expired</span>
+            </div>
+            <div class="rx-card">
+              <div>
+                <div class="rx-name">Amlodipine · 5 mg</div>
+                <div class="rx-meta">Replaced by Lisinopril · Jul 2026</div>
+              </div>
+              <span class="badge rx-cancelled">Cancelled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -57,3 +57,41 @@ RULES
 - Docs and folder skeletons only. No application logic.
 - Finish with a short summary and the exact git commands for my first commit (message: "docs: add project structure and PRD README").
 ```
+
+---
+
+## Module 2 — UI/UX Design System & High-Fidelity Wireframes
+
+**Date:** 2026-12-16  
+**Role:** Senior Product Designer and UI Engineer  
+**Scope:** Module 2 only (Design system tokens, Figma guide, and 5 standalone responsive HTML/CSS wireframes — no functional app or backend logic).
+
+### Prompt
+
+```text
+ROLE
+You are a Senior Product Designer and UI engineer. I'm continuing the VitalSync capstone blueprint (prodesk-capstone-vitalsync, Healthcare EHR dashboard, Fullstack track, Java Spring Boot + React). Module 1 (repo + README PRD) is already done. Today is Module 2 only: UI/UX design. Do NOT build the functional app.
+
+DESIGN DIRECTION (unique, modern, eye-catching, not a generic template)
+- "Medical glassmorphism meets aurora": deep navy/ink base (#0B1020), teal-to-violet gradients, frosted glass cards with blur, soft glow on active elements
+- Dark and light mode
+- Fonts: Plus Jakarta Sans (headings) + Inter (body)
+- Micro-interactions: pulsing "doctor online" dot, smooth page transitions, card hover lift, skeleton loaders
+- Responsive: desktop 1440px and mobile 390px
+
+TASKS
+1. Create /docs/wireframes/DESIGN_SYSTEM.md: color tokens, type scale, spacing, radius, shadows, component list (buttons, inputs, cards, badges, timeline item, calendar slot, prescription card, sidebar), plus a guide for recreating it in Figma (frames, auto-layout, variables, component naming).
+2. Design 5 high-fidelity screens as standalone HTML/CSS files in /docs/wireframes/ (I will screenshot them and rebuild/import into Figma):
+   - 01-auth.html: split layout, animated gradient side with pulse-line motif, Doctor/Patient role toggle, login/register
+   - 02-doctor-dashboard.html: today's appointments, patient queue, availability toggle, stat cards, weekly chart
+   - 03-patient-dashboard.html: upcoming appointments, active prescriptions, health summary, quick-book button
+   - 04-appointment-scheduling.html: calendar + doctor slot picker with live availability dots
+   - 05-patient-detail.html: vertical medical history timeline, prescription states, vitals chart
+3. Add a short "UI/UX" section to README.md listing the screens and design principles (keep the Figma placeholder).
+4. Append this prompt to PROMPTS.md.
+
+RULES
+- Wireframe/design files only. No backend, no real logic.
+- Finish with a summary and git commit command (message: "design: add UI/UX wireframes and design system").
+- Give me a short checklist for building the Figma file from these screens and making the link public.
+```

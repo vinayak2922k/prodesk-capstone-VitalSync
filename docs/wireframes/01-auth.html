@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalSync — Sign In &amp; Registration Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0B1020;
+      --bg-surface: #11182E;
+      --glass-bg: rgba(22, 31, 58, 0.62);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --input-bg: rgba(15, 23, 42, 0.55);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-teal: #14B8A6;
+      --accent-cyan: #22D3EE;
+      --accent-violet: #8B5CF6;
+      --aurora: linear-gradient(135deg, #14B8A6 0%, #3B82F6 50%, #8B5CF6 100%);
+      --card-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --input-bg: rgba(241, 245, 249, 0.85);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent-teal: #0D9488;
+      --card-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient Aurora Orbs */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    body::before {
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, #14B8A6, transparent 70%);
+      top: -120px; left: -120px;
+    }
+    body::after {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #8B5CF6, transparent 70%);
+      bottom: -140px; right: -100px;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 20;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(16px);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); border-color: var(--accent-teal); }
+
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1160px;
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--card-shadow);
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Left Animated Aurora Side */
+    .brand-panel {
+      position: relative;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #0D1B38 0%, #0F2942 45%, #1E1B4B 100%);
+      color: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .aurora-mesh {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(20, 184, 166, 0.42), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(139, 92, 246, 0.45), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.28), transparent 55%);
+      animation: drift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, -4%) scale(1.08); }
+    }
+
+    .brand-top { position: relative; z-index: 2; }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .logo-mark {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: var(--aurora);
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 24px rgba(20, 184, 166, 0.45);
+    }
+    .logo-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .brand-headline span {
+      background: linear-gradient(90deg, #2DD4BF, #38BDF8, #C084FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      color: #CBD5E1;
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    /* Animated ECG / Pulse-Line Motif */
+    .pulse-card {
+      position: relative;
+      z-index: 2;
+      margin: 32px 0;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(11, 16, 32, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+    }
+    .pulse-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-ring 2s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .ecg-svg {
+      width: 100%;
+      height: 64px;
+      overflow: visible;
+    }
+    .ecg-path {
+      fill: none;
+      stroke: url(#ecgGrad);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 540;
+      stroke-dashoffset: 540;
+      animation: drawPulse 3.2s linear infinite;
+    }
+    @keyframes drawPulse {
+      0% { stroke-dashoffset: 540; opacity: 0.35; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -540; opacity: 0.35; }
+    }
+
+    .brand-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .brand-footer strong { color: #F8FAFC; display: block; font-size: 15px; margin-bottom: 2px; }
+
+    /* Right Form Panel */
+    .form-panel {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mode-tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      width: 220px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-tab.active {
+      background: var(--aurora);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.3);
+    }
+
+    .form-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* Role Toggle */
+    .role-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .role-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .role-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .role-btn.active {
+      border-color: var(--accent-teal);
+      color: var(--text-primary);
+      background: rgba(20, 184, 166, 0.12);
+      box-shadow: 0 0 20px rgba(20, 184, 166, 0.2);
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+    }
+
+    .form-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 6px 0 22px;
+    }
+    .form-meta a { color: var(--accent-teal); text-decoration: none; font-weight: 600; }
+
+    .cta-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--aurora);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -6px rgba(20, 184, 166, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px rgba(139, 92, 246, 0.5);
+    }
+
+    .register-only { display: none; }
+    .is-register .register-only { display: block; }
+
+    @media (max-width: 900px) {
+      body { padding: 12px; }
+      .auth-shell { grid-template-columns: 1fr; min-height: auto; }
+      .brand-panel { padding: 28px 24px; }
+      .brand-headline { font-size: 24px; }
+      .pulse-card { margin: 20px 0; }
+      .form-panel { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">
+    ◐ Toggle Theme
+  </button>
+
+  <main class="auth-shell">
+    <!-- Left Aurora Panel -->
+    <section class="brand-panel">
+      <div class="aurora-mesh"></div>
+      <div class="brand-top">
+        <div class="logo-row">
+          <div class="logo-mark">V</div>
+          <span class="logo-text">VitalSync</span>
+        </div>
+        <h1 class="brand-headline">Clinical clarity, <span>synchronized</span> in real time.</h1>
+        <p class="brand-sub">Unified Electronic Health Records, conflict-free appointment scheduling, and live provider availability in one calm workspace.</p>
+      </div>
+
+      <div class="pulse-card">
+        <div class="pulse-header">
+          <span>LIVE TELEMETRY STREAM</span>
+          <span class="live-pill"><span class="pulse-dot"></span> 18 Doctors Online</span>
+        </div>
+        <svg class="ecg-svg" viewBox="0 0 420 64" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#14B8A6" />
+              <stop offset="50%" stop-color="#22D3EE" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+          </defs>
+          <path class="ecg-path" d="M0,36 L65,36 L78,36 L88,16 L98,52 L110,8 L122,46 L132,36 L210,36 L225,36 L236,18 L246,50 L258,10 L270,44 L280,36 L420,36" />
+        </svg>
+      </div>
+
+      <div class="brand-footer">
+        <div><strong>Zero</strong>Double-Bookings</div>
+        <div><strong>JWT + RBAC</strong>Role-Scoped Access</div>
+        <div><strong>STOMP WS</strong>Live Availability</div>
+      </div>
+    </section>
+
+    <!-- Right Auth Form Panel -->
+    <section class="form-panel" id="authFormPanel">
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="setMode('login', this)">Sign In</button>
+        <button class="mode-tab" onclick="setMode('register', this)">Register</button>
+      </div>
+
+      <h2 class="form-title" id="formTitle">Welcome back</h2>
+      <p class="form-subtitle" id="formSub">Select your clinical role to access your VitalSync portal.</p>
+
+      <span class="role-label">I am signing in as a</span>
+      <div class="role-toggle">
+        <button type="button" class="role-btn active" onclick="selectRole(this)">🩺 Doctor</button>
+        <button type="button" class="role-btn" onclick="selectRole(this)">👤 Patient</button>
+      </div>
+
+      <form onsubmit="return false;">
+        <div class="field register-only">
+          <label>Full Name</label>
+          <input type="text" placeholder="Dr. Elena Vance" />
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" placeholder="elena.vance@vitalsync.health" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••••••" />
+        </div>
+        <div class="field register-only">
+          <label>Department / Medical License ID</label>
+          <input type="text" placeholder="Cardiology · LIC-90482" />
+        </div>
+
+        <div class="form-meta">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" checked /> Keep session active
+          </label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="cta-btn" id="ctaBtn">Sign In to Doctor Portal →</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function setMode(mode, btn) {
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById('authFormPanel');
+      const isReg = mode === 'register';
+      panel.classList.toggle('is-register', isReg);
+      document.getElementById('formTitle').textContent = isReg ? 'Create your account' : 'Welcome back';
+      document.getElementById('ctaBtn').textContent = isReg ? 'Create VitalSync Account →' : 'Sign In to Portal →';
+    }
+    function selectRole(btn) {
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

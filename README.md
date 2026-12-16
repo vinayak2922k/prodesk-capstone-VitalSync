@@ -23,6 +23,7 @@
 - [Prioritized Core Features](#prioritized-core-features)
 - [User Roles & Permission Matrix](#user-roles--permission-matrix)
 - [Planned REST API Endpoints](#planned-rest-api-endpoints)
+- [UI/UX Design & Wireframes](#uiux-design--wireframes)
 - [Database Schema & Design Artifacts](#database-schema--design-artifacts)
 - [5-Week Capstone Roadmap](#5-week-capstone-roadmap)
 - [Repository Structure](#repository-structure)
@@ -159,6 +160,26 @@ Small-to-mid-sized clinics and outpatient departments frequently rely on fragmen
 | `GET` | `/api/v1/prescriptions` | Doctor, Patient | List prescriptions (filterable by state: `Active`, `Completed`, `Expired`, `Cancelled`) |
 | `GET` | `/api/v1/prescriptions/{id}` | Doctor, Patient *(self)* | Get detailed prescription record |
 | `PATCH` | `/api/v1/prescriptions/{id}/status` | Doctor | Transition prescription state (`Completed`, `Expired`, `Cancelled`) |
+
+---
+
+## UI/UX Design & Wireframes
+
+**Design Direction:** *"Medical glassmorphism meets aurora"* — deep navy/ink base (`#0B1020`), teal-to-violet aurora gradients, frosted glass cards (`backdrop-filter: blur(18px)`), soft active glows, and full Dark/Light mode support.
+- **Typography:** `Plus Jakarta Sans` (headings) + `Inter` (body)
+- **Micro-Interactions:** Pulsing live doctor availability dots, card hover lift, smooth transitions, and shimmering skeleton loaders
+- **Responsive Breakpoints:** Desktop (`1440px`) and Mobile (`390px`)
+- **Design System Spec:** [`docs/wireframes/DESIGN_SYSTEM.md`](docs/wireframes/DESIGN_SYSTEM.md)
+- **Figma Prototype:** [FIGMA_LINK_HERE]
+
+### High-Fidelity HTML/CSS Wireframes
+| Screen | File | Highlights |
+| :--- | :--- | :--- |
+| **Auth (Login / Register)** | [`docs/wireframes/01-auth.html`](docs/wireframes/01-auth.html) | Split layout, animated aurora & ECG pulse-line motif, Doctor/Patient role toggle |
+| **Doctor Dashboard** | [`docs/wireframes/02-doctor-dashboard.html`](docs/wireframes/02-doctor-dashboard.html) | Today's appointments, patient queue, live availability toggle, stat cards, weekly chart |
+| **Patient Dashboard** | [`docs/wireframes/03-patient-dashboard.html`](docs/wireframes/03-patient-dashboard.html) | Upcoming appointments, active prescriptions, health summary, quick-book CTA |
+| **Appointment Scheduling** | [`docs/wireframes/04-appointment-scheduling.html`](docs/wireframes/04-appointment-scheduling.html) | Calendar + doctor slot picker with live pulsing availability dots & conflict states |
+| **Patient Detail & Timeline** | [`docs/wireframes/05-patient-detail.html`](docs/wireframes/05-patient-detail.html) | Vertical medical history timeline, 4 prescription states (`Active`, `Completed`, `Expired`, `Cancelled`), vitals chart |
 
 ---
 
