@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VitalSync — Doctor Dashboard Wireframe</title>
+  <title>VitalSync — Doctor Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -17,14 +17,13 @@
       --text-primary: #F8FAFC;
       --text-secondary: #94A3B8;
       --accent-teal: #14B8A6;
-      --accent-violet: #8B5CF6;
       --aurora: linear-gradient(135deg, #14B8A6 0%, #3B82F6 50%, #8B5CF6 100%);
       --shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     [data-theme="light"] {
       --bg-canvas: #F4F7FB;
       --bg-surface: #FFFFFF;
-      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg: rgba(255, 255, 255, 0.78);
       --glass-border: rgba(15, 23, 42, 0.08);
       --row-bg: rgba(241, 245, 249, 0.8);
       --text-primary: #0F172A;
@@ -40,48 +39,29 @@
       min-height: 100vh;
       display: grid;
       grid-template-columns: 260px 1fr;
-      transition: background 0.3s ease, color 0.3s ease;
     }
-
-    /* Sidebar */
     .sidebar {
-      background: var(--bg-surface);
-      border-right: 1px solid var(--glass-border);
-      padding: 24px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      height: 100vh;
+      background: var(--bg-surface); border-right: 1px solid var(--glass-border);
+      padding: 24px 18px; display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh;
     }
     .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; padding: 0 8px; }
     .brand-icon {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--aurora); display: grid; place-items: center;
-      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
-      box-shadow: 0 0 20px rgba(20, 184, 166, 0.35);
+      width: 36px; height: 36px; border-radius: 10px; background: var(--aurora);
+      display: grid; place-items: center; color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
     }
     .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px; }
-
     .nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 11px 14px; border-radius: 12px;
-      color: var(--text-secondary); text-decoration: none;
-      font-size: 14px; font-weight: 500;
-      transition: all 0.2s ease;
+      padding: 11px 14px; border-radius: 12px; color: var(--text-secondary);
+      text-decoration: none; font-size: 14px; font-weight: 500;
     }
-    .nav-item.active {
-      background: var(--aurora); color: #fff; font-weight: 600;
-      box-shadow: 0 8px 20px -6px rgba(20, 184, 166, 0.45);
-    }
+    .nav-item.active { background: var(--aurora); color: #fff; font-weight: 600; }
     .nav-item:not(.active):hover { background: var(--row-bg); color: var(--text-primary); }
 
-    .sidebar-footer { display: flex; flex-direction: column; gap: 12px; }
     .avail-box {
-      padding: 14px; border-radius: 14px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      padding: 14px; border-radius: 14px; background: var(--glass-bg); border: 1px solid var(--glass-border);
     }
     .avail-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 8px; }
     .avail-select {
@@ -90,26 +70,18 @@
       color: var(--text-primary); font-size: 13px; font-weight: 600;
     }
 
-    /* Main Content */
     .main { padding: 28px 32px; max-width: 1220px; width: 100%; margin: 0 auto; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 26px; gap: 16px; flex-wrap: wrap;
-    }
-    .page-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; gap: 16px; flex-wrap: wrap; }
+    .page-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; }
     .page-sub { color: var(--text-secondary); font-size: 13px; margin-top: 3px; }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; position: relative; flex-wrap: wrap; }
 
     .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 14px; border-radius: 9999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 9999px;
       background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
       color: #10B981; font-size: 12px; font-weight: 600;
     }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #10B981;
-      animation: pulse 2s infinite;
-    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; animation: pulse 2s infinite; }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
       70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
@@ -117,72 +89,58 @@
     }
 
     .btn-glass {
-      padding: 9px 14px; border-radius: 12px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 9px 14px; border-radius: 12px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); color: var(--text-primary);
+      font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
     }
+    .notif-count {
+      display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+      background: #F43F5E; color: #fff; font-size: 10px; font-weight: 700;
+    }
+    .notif-panel {
+      display: none; position: absolute; right: 0; top: 46px; width: 340px; z-index: 40;
+      background: var(--bg-surface); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .notif-panel.open { display: block; }
+    .notif-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+    .notif-item { padding: 10px; border-radius: 10px; background: var(--row-bg); margin-bottom: 8px; font-size: 12px; }
+    .notif-item.unread { border-left: 3px solid var(--accent-teal); }
 
-    /* Stat Cards */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
     .glass-card {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
     }
-    .glass-card:hover { transform: translateY(-3px); border-color: rgba(20, 184, 166, 0.42); }
     .stat-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
     .stat-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; margin: 8px 0 4px; }
     .stat-delta { font-size: 12px; color: #10B981; font-weight: 600; }
 
-    /* Two-column Workspace */
     .workspace-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; }
-    .badge {
-      padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
+    .badge { padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
     .badge-confirmed { background: rgba(20, 184, 166, 0.16); color: #2DD4BF; }
-    .badge-waiting { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
     .badge-completed { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+    .badge-cancelled { background: rgba(244, 63, 94, 0.16); color: #FB7185; }
 
     .appt-list { display: flex; flex-direction: column; gap: 10px; }
     .appt-row {
-      display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 14px;
-      padding: 13px 14px; border-radius: 12px; background: var(--row-bg);
-      border: 1px solid var(--glass-border);
+      display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 14px;
+      padding: 13px 14px; border-radius: 12px; background: var(--row-bg); border: 1px solid var(--glass-border);
     }
-    .appt-time { font-weight: 700; font-size: 13px; color: var(--accent-teal); }
+    .appt-time { font-weight: 700; font-size: 12.5px; color: var(--accent-teal); }
     .appt-name { font-weight: 600; font-size: 14px; }
     .appt-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-
-    /* Weekly Chart */
-    .chart-bars {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
-      align-items: end; height: 180px; padding-top: 16px;
+    .mini-btn {
+      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--glass-border);
+      background: transparent; color: var(--text-secondary); font-size: 11px; cursor: pointer; margin-left: 6px;
     }
+
+    .chart-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 180px; padding-top: 16px; }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
-    .bar {
-      width: 100%; max-width: 30px; border-radius: 8px 8px 4px 4px;
-      background: var(--aurora); transition: opacity 0.2s ease;
-    }
-    .bar:hover { opacity: 0.85; }
+    .bar { width: 100%; max-width: 30px; border-radius: 8px 8px 4px 4px; background: var(--aurora); }
     .bar-day { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
-
-    .queue-section { margin-top: 20px; }
-    .skeleton-line {
-      height: 12px; border-radius: 999px; margin-top: 10px;
-      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.6s infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     @media (max-width: 1024px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -199,7 +157,6 @@
       .nav { flex-direction: row; width: 100%; justify-content: space-around; }
       .nav-item { padding: 8px 10px; font-size: 12px; }
       .main { padding: 20px 16px; }
-      .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
       .appt-row { grid-template-columns: 1fr auto; }
       .appt-time { grid-column: 1 / -1; }
     }
@@ -222,11 +179,11 @@
     </div>
     <div class="sidebar-footer">
       <div class="avail-box">
-        <div class="avail-title">Live Availability</div>
-        <select class="avail-select">
-          <option>● Available</option>
-          <option>◐ In Consultation</option>
-          <option>○ Offline</option>
+        <div class="avail-title">Live Availability (Dr. Elena)</div>
+        <select class="avail-select" id="availSelect" onchange="updateStatus(this.value)">
+          <option value="AVAILABLE">● Available</option>
+          <option value="IN_CONSULTATION">◐ In Consultation</option>
+          <option value="OFFLINE">○ Offline</option>
         </select>
       </div>
     </div>
@@ -236,25 +193,34 @@
     <header class="topbar">
       <div>
         <h1 class="page-title">Good afternoon, Dr. Elena Vance</h1>
-        <p class="page-sub">Cardiology Department · Tuesday, Dec 16 · 14 appointments scheduled</p>
+        <p class="page-sub">Cardiology Department · Live queue &amp; booking notifications</p>
       </div>
       <div class="top-actions">
-        <span class="status-pill"><span class="pulse-dot"></span> Online · Broadcasting</span>
-        <a class="btn-glass" href="03-patient-dashboard.html" style="text-decoration:none;">Patient View</a>
+        <span class="status-pill" id="liveBadge"><span class="pulse-dot"></span> Available · Live</span>
+        <button class="btn-glass" onclick="toggleNotifs()">🔔 Alerts <span class="notif-count" id="notifCount">0</span></button>
+        <a class="btn-glass" href="03-patient-dashboard.html">Patient View</a>
         <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
+
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-head">
+            <span>Doctor Notifications</span>
+            <button class="mini-btn" onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="notifList"></div>
+        </div>
       </div>
     </header>
 
     <section class="stats-grid">
       <article class="glass-card">
-        <div class="stat-label">Today's Appointments</div>
-        <div class="stat-val">14</div>
-        <div class="stat-delta">4 completed · 10 remaining</div>
+        <div class="stat-label">Scheduled Appointments</div>
+        <div class="stat-val" id="statTotal">0</div>
+        <div class="stat-delta">Synced with booking portal</div>
       </article>
       <article class="glass-card">
-        <div class="stat-label">Waiting Queue</div>
-        <div class="stat-val">3</div>
-        <div class="stat-delta">Avg wait: 8 mins</div>
+        <div class="stat-label">Active Queue</div>
+        <div class="stat-val" id="statConfirmed">0</div>
+        <div class="stat-delta">Confirmed bookings</div>
       </article>
       <article class="glass-card">
         <div class="stat-label">Active Prescriptions</div>
@@ -271,43 +237,10 @@
     <section class="workspace-grid">
       <div class="glass-card">
         <div class="card-head">
-          <h2 class="card-title">Today's Appointments &amp; Patient Queue</h2>
+          <h2 class="card-title">Appointments &amp; Patient Queue</h2>
           <span class="badge badge-confirmed">Live Sync</span>
         </div>
-        <div class="appt-list">
-          <div class="appt-row">
-            <span class="appt-time">02:30 PM</span>
-            <div>
-              <div class="appt-name">Aarav Mehta</div>
-              <div class="appt-meta">Follow-up · Hypertension &amp; ECG Review</div>
-            </div>
-            <span class="badge badge-waiting">In Queue</span>
-          </div>
-          <div class="appt-row">
-            <span class="appt-time">03:00 PM</span>
-            <div>
-              <div class="appt-name">Sophia Chen</div>
-              <div class="appt-meta">Initial Consult · Palpitations</div>
-            </div>
-            <span class="badge badge-confirmed">Confirmed</span>
-          </div>
-          <div class="appt-row">
-            <span class="appt-time">03:30 PM</span>
-            <div>
-              <div class="appt-name">Marcus Johnson</div>
-              <div class="appt-meta">Prescription Renewal · Atorvastatin</div>
-            </div>
-            <span class="badge badge-confirmed">Confirmed</span>
-          </div>
-          <div class="appt-row">
-            <span class="appt-time">01:30 PM</span>
-            <div>
-              <div class="appt-name">Priya Nair</div>
-              <div class="appt-meta">Routine Vitals · Lipid Panel</div>
-            </div>
-            <span class="badge badge-completed">Completed</span>
-          </div>
-        </div>
+        <div class="appt-list" id="apptList"></div>
       </div>
 
       <div class="glass-card">
@@ -322,16 +255,92 @@
           <div class="bar-col"><div class="bar" style="height:92%"></div><span class="bar-day">Thu</span></div>
           <div class="bar-col"><div class="bar" style="height:74%"></div><span class="bar-day">Fri</span></div>
           <div class="bar-col"><div class="bar" style="height:40%"></div><span class="bar-day">Sat</span></div>
-          <div class="bar-col"><div class="bar" style="height:18%; opacity:0.45"></div><span class="bar-day">Sun</span></div>
-        </div>
-
-        <div class="queue-section">
-          <div class="stat-label">Next Syncing Lab Batch (Skeleton Preview)</div>
-          <div class="skeleton-line" style="width: 88%;"></div>
-          <div class="skeleton-line" style="width: 62%;"></div>
+          <div class="bar-col"><div class="bar" style="height:18%;opacity:0.45"></div><span class="bar-day">Sun</span></div>
         </div>
       </div>
     </section>
   </main>
+
+  <script>
+    const DEFAULT_APPTS = [
+      { id: 'a1', patientName: 'Sophia Chen', doctorId: 'elena', doctorName: 'Dr. Elena Vance', specialty: 'Cardiology', date: 'Dec 16, 2026', time: '09:00 AM', reason: 'Initial Consult', status: 'Confirmed' },
+      { id: 'a2', patientName: 'Marcus Johnson', doctorId: 'elena', doctorName: 'Dr. Elena Vance', specialty: 'Cardiology', date: 'Dec 16, 2026', time: '10:00 AM', reason: 'Prescription Renewal', status: 'Confirmed' },
+      { id: 'a3', patientName: 'Priya Nair', doctorId: 'elena', doctorName: 'Dr. Elena Vance', specialty: 'Cardiology', date: 'Dec 16, 2026', time: '03:00 PM', reason: 'Routine Vitals', status: 'Completed' }
+    ];
+
+    function getAppointments() {
+      const raw = localStorage.getItem('vitalsync_appointments');
+      if (!raw) {
+        localStorage.setItem('vitalsync_appointments', JSON.stringify(DEFAULT_APPTS));
+        return DEFAULT_APPTS;
+      }
+      return JSON.parse(raw);
+    }
+
+    function renderAppointments() {
+      const appts = getAppointments();
+      document.getElementById('statTotal').textContent = appts.length;
+      document.getElementById('statConfirmed').textContent = appts.filter(a => a.status === 'Confirmed').length;
+
+      const list = document.getElementById('apptList');
+      list.innerHTML = appts.map(a => {
+        const badgeCls = a.status === 'Completed' ? 'badge-completed' : (a.status === 'Cancelled' ? 'badge-cancelled' : 'badge-confirmed');
+        return `
+          <div class="appt-row">
+            <span class="appt-time">${a.date}<br>${a.time}</span>
+            <div>
+              <div class="appt-name">${a.patientName}</div>
+              <div class="appt-meta">${a.doctorName} · ${a.reason}</div>
+            </div>
+            <div>
+              <span class="badge ${badgeCls}">${a.status}</span>
+              ${a.status === 'Confirmed' ? `<button class="mini-btn" onclick="setApptStatus('${a.id}','Completed')">Done</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setApptStatus(id, status) {
+      const appts = getAppointments().map(a => a.id === id ? { ...a, status } : a);
+      localStorage.setItem('vitalsync_appointments', JSON.stringify(appts));
+      renderAppointments();
+    }
+
+    function updateStatus(val) {
+      const statuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE","liam":"IN_CONSULTATION","priya":"AVAILABLE"}');
+      statuses.elena = val;
+      localStorage.setItem('vitalsync_doctor_status', JSON.stringify(statuses));
+      const label = val === 'AVAILABLE' ? 'Available · Live' : (val === 'IN_CONSULTATION' ? 'In Consultation' : 'Offline');
+      document.getElementById('liveBadge').innerHTML = `<span class="pulse-dot"></span> ${label}`;
+    }
+
+    function renderNotifs() {
+      const all = JSON.parse(localStorage.getItem('vitalsync_notifications') || '[]');
+      const docNotifs = all.filter(n => n.targetRole === 'doctor');
+      const unread = docNotifs.filter(n => !n.read).length;
+      document.getElementById('notifCount').textContent = unread;
+      document.getElementById('notifList').innerHTML = docNotifs.length
+        ? docNotifs.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}"><strong>${n.title}</strong><div style="color:var(--text-secondary);margin-top:3px;">${n.message}</div></div>`).join('')
+        : '<div style="font-size:12px;color:var(--text-secondary);">No new notifications yet. Book an appointment to test live alerts.</div>';
+    }
+
+    function toggleNotifs() {
+      document.getElementById('notifPanel').classList.toggle('open');
+    }
+
+    function markAllRead() {
+      const all = JSON.parse(localStorage.getItem('vitalsync_notifications') || '[]')
+        .map(n => n.targetRole === 'doctor' ? { ...n, read: true } : n);
+      localStorage.setItem('vitalsync_notifications', JSON.stringify(all));
+      renderNotifs();
+    }
+
+    const savedStatuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE"}');
+    document.getElementById('availSelect').value = savedStatuses.elena || 'AVAILABLE';
+    updateStatus(document.getElementById('availSelect').value);
+    renderAppointments();
+    renderNotifs();
+  </script>
 </body>
 </html>

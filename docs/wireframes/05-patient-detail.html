@@ -53,7 +53,6 @@
     }
     .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
 
-    /* Vertical Medical History Timeline */
     .timeline { position: relative; padding-left: 26px; display: flex; flex-direction: column; gap: 18px; }
     .timeline::before {
       content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
@@ -76,7 +75,6 @@
     .tl-notes { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
     .tl-vitals { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--text-primary); }
 
-    /* Prescriptions with all 4 states */
     .rx-list { display: flex; flex-direction: column; gap: 10px; }
     .rx-card {
       padding: 13px 14px; border-radius: 14px; background: var(--row-bg);
@@ -90,7 +88,6 @@
     .rx-expired { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
     .rx-cancelled { background: rgba(244, 63, 94, 0.16); color: #FB7185; }
 
-    /* Vitals Chart */
     .vitals-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
     .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
     .vitals-svg { width: 100%; height: 170px; }
@@ -117,7 +114,6 @@
     </header>
 
     <section class="layout">
-      <!-- Vertical Medical History Timeline -->
       <div class="glass-card">
         <h2 class="card-title">Medical History Timeline</h2>
         <div class="timeline">
@@ -153,7 +149,6 @@
         </div>
       </div>
 
-      <!-- Right Stack: Vitals Chart + Prescription States -->
       <div class="stack">
         <div class="glass-card">
           <h2 class="card-title">Vitals Trend (6 Months)</h2>
@@ -175,30 +170,39 @@
         </div>
 
         <div class="glass-card">
-          <h2 class="card-title">Prescriptions (All Lifecycle States)</h2>
-          <div class="rx-list">
-            <div class="rx-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <h2 class="card-title" style="margin-bottom:0;">Prescriptions</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="rxFilters">
+              <button class="btn-glass" onclick="filterRx('All', this)">All</button>
+              <button class="btn-glass" onclick="filterRx('Active', this)">Active</button>
+              <button class="btn-glass" onclick="filterRx('Completed', this)">Completed</button>
+              <button class="btn-glass" onclick="filterRx('Expired', this)">Expired</button>
+              <button class="btn-glass" onclick="filterRx('Cancelled', this)">Cancelled</button>
+            </div>
+          </div>
+          <div class="rx-list" id="rxList">
+            <div class="rx-card" data-state="Active">
               <div>
                 <div class="rx-name">Lisinopril · 10 mg</div>
                 <div class="rx-meta">Once daily · Ends Jan 15, 2027</div>
               </div>
               <span class="badge rx-active">Active</span>
             </div>
-            <div class="rx-card">
+            <div class="rx-card" data-state="Completed">
               <div>
                 <div class="rx-name">Azithromycin · 500 mg</div>
                 <div class="rx-meta">5-day course · Finished Aug 12, 2026</div>
               </div>
               <span class="badge rx-completed">Completed</span>
             </div>
-            <div class="rx-card">
+            <div class="rx-card" data-state="Expired">
               <div>
                 <div class="rx-name">Cetirizine · 10 mg</div>
                 <div class="rx-meta">PRN · Validity ended Sep 30, 2026</div>
               </div>
               <span class="badge rx-expired">Expired</span>
             </div>
-            <div class="rx-card">
+            <div class="rx-card" data-state="Cancelled">
               <div>
                 <div class="rx-name">Amlodipine · 5 mg</div>
                 <div class="rx-meta">Replaced by Lisinopril · Jul 2026</div>
@@ -210,5 +214,14 @@
       </div>
     </section>
   </div>
+  <script>
+    function filterRx(state, btn) {
+      document.querySelectorAll('#rxList .rx-card').forEach(card => {
+        card.style.display = (state === 'All' || card.dataset.state === state) ? 'flex' : 'none';
+      });
+      document.querySelectorAll('#rxFilters button').forEach(b => b.style.borderColor = '');
+      btn.style.borderColor = 'var(--accent-teal)';
+    }
+  </script>
 </body>
 </html>

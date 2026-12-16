@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VitalSync — Patient Dashboard Wireframe</title>
+  <title>VitalSync — Patient Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
     [data-theme="light"] {
       --bg-canvas: #F4F7FB;
       --bg-surface: #FFFFFF;
-      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg: rgba(255, 255, 255, 0.78);
       --glass-border: rgba(15, 23, 42, 0.08);
       --row-bg: rgba(241, 245, 249, 0.8);
       --text-primary: #0F172A;
@@ -41,10 +41,8 @@
       grid-template-columns: 260px 1fr;
     }
     .sidebar {
-      background: var(--bg-surface);
-      border-right: 1px solid var(--glass-border);
-      padding: 24px 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--bg-surface); border-right: 1px solid var(--glass-border);
+      padding: 24px 18px; display: flex; flex-direction: column; justify-content: space-between;
       position: sticky; top: 0; height: 100vh;
     }
     .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; padding: 0 8px; }
@@ -65,29 +63,37 @@
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 14px; }
     .page-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; }
     .page-sub { color: var(--text-secondary); font-size: 13px; margin-top: 3px; }
-    .actions { display: flex; gap: 10px; align-items: center; }
+    .actions { display: flex; gap: 10px; align-items: center; position: relative; flex-wrap: wrap; }
 
     .btn-aurora {
-      padding: 11px 18px; border: none; border-radius: 12px;
-      background: var(--aurora); color: #fff;
+      padding: 11px 18px; border: none; border-radius: 12px; background: var(--aurora); color: #fff;
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 8px 22px -6px rgba(20, 184, 166, 0.45);
-      transition: transform 0.2s ease;
+      cursor: pointer; text-decoration: none; box-shadow: 0 8px 22px -6px rgba(20, 184, 166, 0.45);
     }
-    .btn-aurora:hover { transform: translateY(-2px); }
     .btn-glass {
-      padding: 10px 14px; border-radius: 12px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 10px 14px; border-radius: 12px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); color: var(--text-primary);
+      font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
     }
+    .notif-count {
+      display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+      background: #14B8A6; color: #fff; font-size: 10px; font-weight: 700;
+    }
+    .notif-panel {
+      display: none; position: absolute; right: 0; top: 48px; width: 340px; z-index: 40;
+      background: var(--bg-surface); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .notif-panel.open { display: block; }
+    .notif-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+    .notif-item { padding: 10px; border-radius: 10px; background: var(--row-bg); margin-bottom: 8px; font-size: 12px; }
+    .notif-item.unread { border-left: 3px solid var(--accent-teal); }
 
     .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
     .glass-card {
       background: var(--glass-bg); border: 1px solid var(--glass-border);
       backdrop-filter: blur(18px); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
-      transition: transform 0.2s ease;
     }
-    .glass-card:hover { transform: translateY(-3px); }
     .metric-label { font-size: 12px; color: var(--text-secondary); }
     .metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; margin: 6px 0 4px; }
     .metric-note { font-size: 12px; color: var(--accent-teal); font-weight: 600; }
@@ -96,17 +102,19 @@
     .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
     .list { display: flex; flex-direction: column; gap: 12px; }
     .item-row {
-      padding: 14px; border-radius: 14px; background: var(--row-bg);
-      border: 1px solid var(--glass-border);
+      padding: 14px; border-radius: 14px; background: var(--row-bg); border: 1px solid var(--glass-border);
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .item-title { font-weight: 600; font-size: 14px; }
     .item-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
-    .badge {
-      padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; text-transform: uppercase;
-    }
+    .badge { padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
     .badge-active { background: rgba(16, 185, 129, 0.16); color: #34D399; }
     .badge-confirmed { background: rgba(20, 184, 166, 0.16); color: #2DD4BF; }
+    .badge-cancelled { background: rgba(244, 63, 94, 0.16); color: #FB7185; }
+    .mini-btn {
+      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--glass-border);
+      background: transparent; color: var(--text-secondary); font-size: 11px; cursor: pointer; margin-left: 6px;
+    }
 
     .pulse-dot {
       display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10B981;
@@ -156,13 +164,22 @@
   <main class="main">
     <header class="topbar">
       <div>
-        <h1 class="page-title">Welcome, Aarav Mehta</h1>
+        <h1 class="page-title" id="welcomeTitle">Welcome, Aarav Mehta</h1>
         <p class="page-sub">Patient ID: VS-PT-4092 · Blood Group: O+ · Last checkup: Dec 10, 2026</p>
       </div>
       <div class="actions">
-        <a class="btn-glass" href="02-doctor-dashboard.html" style="text-decoration:none;">Doctor View</a>
+        <button class="btn-glass" onclick="toggleNotifs()">🔔 Alerts <span class="notif-count" id="notifCount">0</span></button>
+        <a class="btn-glass" href="02-doctor-dashboard.html">Doctor View</a>
         <button class="btn-glass" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">◐ Theme</button>
-        <a class="btn-aurora" href="04-appointment-scheduling.html" style="text-decoration:none;display:inline-block;">+ Quick-Book Appointment</a>
+        <a class="btn-aurora" href="04-appointment-scheduling.html">+ Quick-Book Appointment</a>
+
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-head">
+            <span>Patient Notifications</span>
+            <button class="mini-btn" onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="notifList"></div>
+        </div>
       </div>
     </header>
 
@@ -184,30 +201,15 @@
       </article>
       <article class="glass-card">
         <div class="metric-label">Doctors Online Now</div>
-        <div class="metric-val"><span class="pulse-dot"></span>18</div>
-        <div class="metric-note">Live STOMP sync</div>
+        <div class="metric-val"><span class="pulse-dot"></span><span id="onlineDocs">2</span></div>
+        <div class="metric-note">Live availability sync</div>
       </article>
     </section>
 
     <section class="content-grid">
       <div class="glass-card">
         <h2 class="card-title">Upcoming Appointments</h2>
-        <div class="list">
-          <div class="item-row">
-            <div>
-              <div class="item-title">Dr. Elena Vance · Cardiology</div>
-              <div class="item-sub">Today, Dec 16 · 02:30 PM – 03:00 PM · Room 3B</div>
-            </div>
-            <span class="badge badge-confirmed">Confirmed</span>
-          </div>
-          <div class="item-row">
-            <div>
-              <div class="item-title">Dr. Liam Patel · General Medicine</div>
-              <div class="item-sub">Mon, Dec 22 · 10:00 AM – 10:30 AM · Telehealth</div>
-            </div>
-            <span class="badge badge-confirmed">Confirmed</span>
-          </div>
-        </div>
+        <div class="list" id="upcomingList"></div>
       </div>
 
       <div class="glass-card">
@@ -231,5 +233,69 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const patientName = localStorage.getItem('vitalsync_user_name') || 'Aarav Mehta';
+    document.getElementById('welcomeTitle').textContent = `Welcome, ${patientName}`;
+
+    const DEFAULT_PATIENT_APPTS = [
+      { id: 'pa1', patientName, doctorId: 'elena', doctorName: 'Dr. Elena Vance', specialty: 'Cardiology', date: 'Dec 16, 2026', time: '02:30 PM', reason: 'Follow-up', status: 'Confirmed' }
+    ];
+
+    function renderAppointments() {
+      const raw = localStorage.getItem('vitalsync_appointments');
+      const all = raw ? JSON.parse(raw) : DEFAULT_PATIENT_APPTS;
+      const mine = all.filter(a => a.patientName === patientName || a.id === 'pa1');
+      const container = document.getElementById('upcomingList');
+      container.innerHTML = mine.length ? mine.map(a => {
+        const cls = a.status === 'Cancelled' ? 'badge-cancelled' : 'badge-confirmed';
+        return `
+          <div class="item-row">
+            <div>
+              <div class="item-title">${a.doctorName} · ${a.specialty}</div>
+              <div class="item-sub">${a.date} · ${a.time} · ${a.reason}</div>
+            </div>
+            <div>
+              <span class="badge ${cls}">${a.status}</span>
+              ${a.status === 'Confirmed' ? `<button class="mini-btn" onclick="cancelAppt('${a.id}')">Cancel</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('') : '<div style="font-size:13px;color:var(--text-secondary);">No upcoming appointments. Click Quick-Book to schedule one.</div>';
+    }
+
+    function cancelAppt(id) {
+      const all = JSON.parse(localStorage.getItem('vitalsync_appointments') || '[]')
+        .map(a => a.id === id ? { ...a, status: 'Cancelled' } : a);
+      localStorage.setItem('vitalsync_appointments', JSON.stringify(all));
+      renderAppointments();
+    }
+
+    function renderNotifs() {
+      const all = JSON.parse(localStorage.getItem('vitalsync_notifications') || '[]');
+      const pNotifs = all.filter(n => n.targetRole === 'patient');
+      document.getElementById('notifCount').textContent = pNotifs.filter(n => !n.read).length;
+      document.getElementById('notifList').innerHTML = pNotifs.length
+        ? pNotifs.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}"><strong>${n.title}</strong><div style="color:var(--text-secondary);margin-top:3px;">${n.message}</div></div>`).join('')
+        : '<div style="font-size:12px;color:var(--text-secondary);">No notifications yet. Book an appointment to receive confirmation.</div>';
+    }
+
+    function toggleNotifs() {
+      document.getElementById('notifPanel').classList.toggle('open');
+    }
+
+    function markAllRead() {
+      const all = JSON.parse(localStorage.getItem('vitalsync_notifications') || '[]')
+        .map(n => n.targetRole === 'patient' ? { ...n, read: true } : n);
+      localStorage.setItem('vitalsync_notifications', JSON.stringify(all));
+      renderNotifs();
+    }
+
+    const statuses = JSON.parse(localStorage.getItem('vitalsync_doctor_status') || '{"elena":"AVAILABLE","liam":"IN_CONSULTATION","priya":"AVAILABLE"}');
+    document.getElementById('onlineDocs').textContent = Object.values(statuses).filter(s => s === 'AVAILABLE').length;
+
+    renderAppointments();
+    renderNotifs();
+  </script>
 </body>
 </html>

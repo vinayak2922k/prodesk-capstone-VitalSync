@@ -129,3 +129,16 @@ RULES
 - Diagrams and docs only.
 - Finish with a summary, the git commit command (message: "docs: add ERD and system architecture diagrams"), and a final submission checklist: public repo link, Figma public link pasted in README, ERD image embedded, 3+ viewports present.
 ```
+
+---
+
+## Interactive Prototype Logic & CSS Refinement (AI-Assisted)
+
+**Date:** 2026-12-16  
+**AI Usage Disclosure:** AI was used to generate and refine the CSS styling ("Medical glassmorphism meets aurora", Dark/Light theme tokens, responsive layouts) and interactive client-side JavaScript logic (`localStorage`-backed appointment scheduling, conflict detection, real-time doctor availability sync, dual patient/doctor booking notifications, and prescription state filtering).
+
+### Prompt
+
+```text
+Schedule appointment is not working properly for the patient fix this make it full working each and every section and the patient and doctor gets the notification when appointment booked and doctor get notifiied make it according to the requirement full working and edit promptmd that i used ai for logic and css and remove the unnecessary lines of code and comments in the project
+```

@@ -53,7 +53,6 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Ambient Aurora Orbs */
     body::before, body::after {
       content: "";
       position: fixed;
@@ -117,7 +116,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Left Animated Aurora Side */
     .brand-panel {
       position: relative;
       padding: 48px;
@@ -190,7 +188,6 @@
       max-width: 420px;
     }
 
-    /* Animated ECG / Pulse-Line Motif */
     .pulse-card {
       position: relative;
       z-index: 2;
@@ -264,7 +261,6 @@
     }
     .brand-footer strong { color: #F8FAFC; display: block; font-size: 15px; margin-bottom: 2px; }
 
-    /* Right Form Panel */
     .form-panel {
       padding: 48px;
       display: flex;
@@ -312,7 +308,6 @@
       margin-bottom: 24px;
     }
 
-    /* Role Toggle */
     .role-label {
       font-size: 12px;
       font-weight: 600;
@@ -422,7 +417,6 @@
   </button>
 
   <main class="auth-shell">
-    <!-- Left Aurora Panel -->
     <section class="brand-panel">
       <div class="aurora-mesh"></div>
       <div class="brand-top">
@@ -458,7 +452,6 @@
       </div>
     </section>
 
-    <!-- Right Auth Form Panel -->
     <section class="form-panel" id="authFormPanel">
       <div class="mode-tabs">
         <button class="mode-tab active" onclick="setMode('login', this)">Sign In</button>
@@ -477,7 +470,7 @@
       <form onsubmit="handleAuthSubmit(event)">
         <div class="field register-only">
           <label>Full Name</label>
-          <input type="text" placeholder="Dr. Elena Vance" />
+          <input type="text" id="fullNameInput" placeholder="Dr. Elena Vance" />
         </div>
         <div class="field">
           <label>Email Address</label>
@@ -529,6 +522,8 @@
     }
     function handleAuthSubmit(e) {
       e.preventDefault();
+      const nameVal = document.getElementById('fullNameInput').value.trim();
+      if (nameVal) localStorage.setItem('vitalsync_user_name', nameVal);
       window.location.href = currentRole === 'doctor' ? '02-doctor-dashboard.html' : '03-patient-dashboard.html';
     }
   </script>
