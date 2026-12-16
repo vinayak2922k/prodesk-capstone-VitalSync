@@ -185,7 +185,7 @@ Small-to-mid-sized clinics and outpatient departments frequently rely on fragmen
 
 ## System Architecture & Database Schema
 
-- **Figma Wireframes & Design System:** [FIGMA_LINK_HERE]
+- **Figma Wireframes & Design System:** [https://www.figma.com/design/EsSu1otfVvZGfLD59QAnnA/VitalSync---UI-UX?node-id=2-1683&t=OsIePBS7jaHUQfYD-1]
 - **Architecture Sources:** [`docs/architecture.mmd`](docs/architecture.mmd) · [`docs/erd.dbml`](docs/erd.dbml) · [`docs/erd.mmd`](docs/erd.mmd) · [`docs/erd.svg`](docs/erd.svg)
 
 ### High-Level System Architecture
