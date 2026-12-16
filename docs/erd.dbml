@@ -1,0 +1,182 @@
+// VitalSync — MongoDB Data Model (DBML for dbdiagram.io)
+// Paste directly into https://dbdiagram.io/d
+
+Enum user_role {
+  ROLE_DOCTOR
+  ROLE_PATIENT
+}
+
+Enum doctor_availability_status {
+  AVAILABLE
+  IN_CONSULTATION
+  OFFLINE
+}
+
+Enum appointment_status {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+Enum prescription_state {
+  Active
+  Completed
+  Expired
+  Cancelled
+}
+
+Enum notification_type {
+  APPOINTMENT_BOOKED
+  APPOINTMENT_CANCELLED
+  PRESCRIPTION_ISSUED
+  AVAILABILITY_CHANGED
+}
+
+Table Users {
+  _id objectId [pk, not null]
+  email string [unique, not null]
+  passwordHash string [not null]
+  fullName string [not null]
+  role user_role [not null]
+  isActive boolean [not null, default: true]
+  createdAt timestamp [not null]
+  updatedAt timestamp [not null]
+
+  indexes {
+    email [unique]
+    role
+  }
+  Note: 'Core authentication & RBAC identity collection. Referenced by DoctorProfiles and PatientProfiles.'
+}
+
+Table DoctorProfiles {
+  _id objectId [pk, not null]
+  userId objectId [unique, not null, ref: - Users._id]
+  licenseNumber string [unique, not null]
+  specialty string [not null]
+  department string [not null]
+  experienceYears int [not null]
+  liveStatus doctor_availability_status [not null, default: 'OFFLINE']
+  consultationRoom string
+  updatedAt timestamp [not null]
+
+  indexes {
+    userId [unique]
+    licenseNumber [unique]
+    (specialty, liveStatus)
+  }
+  Note: '1:1 reference to Users so auth credentials stay isolated from clinical metadata.'
+}
+
+Table PatientProfiles {
+  _id objectId [pk, not null]
+  userId objectId [unique, not null, ref: - Users._id]
+  patientCode string [unique, not null]
+  dateOfBirth date [not null]
+  bloodGroup string [not null]
+  allergies json [note: 'Embedded string[] — bounded per-patient list read with profile']
+  emergencyContact json [note: 'Embedded {name, relation, phone} — 1:1 tightly coupled object']
+  createdAt timestamp [not null]
+
+  indexes {
+    userId [unique]
+    patientCode [unique]
+  }
+  Note: '1:1 reference to Users; embeds allergies & emergencyContact to avoid extra joins.'
+}
+
+Table AvailabilitySlots {
+  _id objectId [pk, not null]
+  doctorId objectId [not null, ref: > DoctorProfiles._id]
+  slotDate date [not null]
+  startTime timestamp [not null]
+  endTime timestamp [not null]
+  isBooked boolean [not null, default: false]
+  appointmentId objectId [note: 'Nullable reference to active booking']
+
+  indexes {
+    (doctorId, startTime, endTime) [unique, name: 'uq_doctor_slot_window']
+    (doctorId, slotDate, isBooked)
+  }
+  Note: 'Referenced by doctorId; compound unique index enforces atomic conflict-free slot locking.'
+}
+
+Table Appointments {
+  _id objectId [pk, not null]
+  patientId objectId [not null, ref: > PatientProfiles._id]
+  doctorId objectId [not null, ref: > DoctorProfiles._id]
+  slotId objectId [unique, not null, ref: - AvailabilitySlots._id]
+  startTime timestamp [not null]
+  endTime timestamp [not null]
+  reason string [not null]
+  status appointment_status [not null, default: 'CONFIRMED']
+  createdAt timestamp [not null]
+  updatedAt timestamp [not null]
+
+  indexes {
+    (doctorId, startTime, endTime) [name: 'idx_appt_conflict_check']
+    (patientId, startTime)
+    (status, startTime)
+  }
+  Note: 'References DoctorProfiles, PatientProfiles, and AvailabilitySlots; conflict detection queries (doctorId, startTime < reqEnd, endTime > reqStart, status != CANCELLED).'
+}
+
+Table MedicalRecords {
+  _id objectId [pk, not null]
+  patientId objectId [not null, ref: > PatientProfiles._id]
+  doctorId objectId [not null, ref: > DoctorProfiles._id]
+  appointmentId objectId [ref: > Appointments._id]
+  visitDate timestamp [not null]
+  diagnosis string [not null]
+  clinicalNotes text [not null]
+  vitals json [not null, note: 'Embedded {systolicBp, diastolicBp, heartRate, spo2, tempF} — immutable point-in-time snapshot']
+  attachments json [note: 'Embedded [{fileName, url}] — bounded encounter attachments']
+  createdAt timestamp [not null]
+
+  indexes {
+    (patientId, visitDate) [name: 'idx_patient_timeline_desc']
+    doctorId
+  }
+  Note: 'Top-level collection (referenced by patientId) to prevent unbounded 16MB document growth; embeds point-in-time vitals.'
+}
+
+Table Prescriptions {
+  _id objectId [pk, not null]
+  patientId objectId [not null, ref: > PatientProfiles._id]
+  doctorId objectId [not null, ref: > DoctorProfiles._id]
+  medicalRecordId objectId [ref: > MedicalRecords._id]
+  medicationName string [not null]
+  dosage string [not null]
+  frequency string [not null]
+  startDate date [not null]
+  endDate date [not null]
+  state prescription_state [not null, default: 'Active']
+  instructions string
+  createdAt timestamp [not null]
+  updatedAt timestamp [not null]
+
+  indexes {
+    (patientId, state)
+    (doctorId, createdAt)
+    (state, endDate)
+  }
+  Note: 'Referenced by patientId/doctorId for independent lifecycle queries across Active, Completed, Expired, Cancelled states.'
+}
+
+Table Notifications {
+  _id objectId [pk, not null]
+  userId objectId [not null, ref: > Users._id]
+  type notification_type [not null]
+  title string [not null]
+  message string [not null]
+  isRead boolean [not null, default: false]
+  referenceId objectId [note: 'Optional Appointment or Prescription ID']
+  createdAt timestamp [not null]
+
+  indexes {
+    (userId, isRead, createdAt)
+    createdAt [note: 'TTL index (e.g., 90 days) for automatic cleanup']
+  }
+  Note: 'Referenced by userId with TTL index so high-volume alerts stay decoupled from User documents.'
+}

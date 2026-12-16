@@ -1,0 +1,94 @@
+erDiagram
+    Users ||--o| DoctorProfiles : "1:1 userId"
+    Users ||--o| PatientProfiles : "1:1 userId"
+    Users ||--o{ Notifications : "1:N userId"
+
+    DoctorProfiles ||--o{ AvailabilitySlots : "1:N doctorId"
+    DoctorProfiles ||--o{ Appointments : "1:N doctorId"
+    DoctorProfiles ||--o{ MedicalRecords : "1:N doctorId"
+    DoctorProfiles ||--o{ Prescriptions : "1:N doctorId"
+
+    PatientProfiles ||--o{ Appointments : "1:N patientId"
+    PatientProfiles ||--o{ MedicalRecords : "1:N patientId"
+    PatientProfiles ||--o{ Prescriptions : "1:N patientId"
+
+    AvailabilitySlots ||--o| Appointments : "1:1 slotId"
+    Appointments ||--o{ MedicalRecords : "1:N appointmentId"
+    MedicalRecords ||--o{ Prescriptions : "1:N medicalRecordId"
+
+    Users {
+        objectId _id PK
+        string email UK
+        string passwordHash
+        string fullName
+        enum role "ROLE_DOCTOR | ROLE_PATIENT"
+        boolean isActive
+        datetime createdAt
+    }
+
+    DoctorProfiles {
+        objectId _id PK
+        objectId userId FK, UK
+        string licenseNumber UK
+        string specialty
+        string department
+        enum liveStatus "AVAILABLE | IN_CONSULTATION | OFFLINE"
+    }
+
+    PatientProfiles {
+        objectId _id PK
+        objectId userId FK, UK
+        string patientCode UK
+        date dateOfBirth
+        string bloodGroup
+        json embeddedAllergies
+        json embeddedEmergencyContact
+    }
+
+    AvailabilitySlots {
+        objectId _id PK
+        objectId doctorId FK
+        date slotDate
+        datetime startTime
+        datetime endTime
+        boolean isBooked
+    }
+
+    Appointments {
+        objectId _id PK
+        objectId patientId FK
+        objectId doctorId FK
+        objectId slotId FK, UK
+        datetime startTime
+        datetime endTime
+        enum status "PENDING | CONFIRMED | COMPLETED | CANCELLED"
+    }
+
+    MedicalRecords {
+        objectId _id PK
+        objectId patientId FK
+        objectId doctorId FK
+        objectId appointmentId FK
+        datetime visitDate
+        string diagnosis
+        json embeddedVitals
+    }
+
+    Prescriptions {
+        objectId _id PK
+        objectId patientId FK
+        objectId doctorId FK
+        objectId medicalRecordId FK
+        string medicationName
+        string dosage
+        enum state "Active | Completed | Expired | Cancelled"
+    }
+
+    Notifications {
+        objectId _id PK
+        objectId userId FK
+        enum type
+        string title
+        boolean isRead
+        datetime createdAt
+    }

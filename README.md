@@ -24,7 +24,7 @@
 - [User Roles & Permission Matrix](#user-roles--permission-matrix)
 - [Planned REST API Endpoints](#planned-rest-api-endpoints)
 - [UI/UX Design & Wireframes](#uiux-design--wireframes)
-- [Database Schema & Design Artifacts](#database-schema--design-artifacts)
+- [System Architecture & Database Schema](#system-architecture--database-schema)
 - [5-Week Capstone Roadmap](#5-week-capstone-roadmap)
 - [Repository Structure](#repository-structure)
 
@@ -170,7 +170,7 @@ Small-to-mid-sized clinics and outpatient departments frequently rely on fragmen
 - **Micro-Interactions:** Pulsing live doctor availability dots, card hover lift, smooth transitions, and shimmering skeleton loaders
 - **Responsive Breakpoints:** Desktop (`1440px`) and Mobile (`390px`)
 - **Design System Spec:** [`docs/wireframes/DESIGN_SYSTEM.md`](docs/wireframes/DESIGN_SYSTEM.md)
-- **Figma Prototype:** [FIGMA_LINK_HERE]
+- **Figma Prototype:** [https://www.figma.com/design/EsSu1otfVvZGfLD59QAnnA/VitalSync---UI-UX?node-id=2-1683&t=OsIePBS7jaHUQfYD-1]
 
 ### High-Fidelity HTML/CSS Wireframes
 | Screen | File | Highlights |
@@ -183,12 +183,48 @@ Small-to-mid-sized clinics and outpatient departments frequently rely on fragmen
 
 ---
 
-## Database Schema & Design Artifacts
+## System Architecture & Database Schema
 
 - **Figma Wireframes & Design System:** [FIGMA_LINK_HERE]
-- **Entity-Relationship Diagram (ERD):**
+- **Architecture Sources:** [`docs/architecture.mmd`](docs/architecture.mmd) · [`docs/erd.dbml`](docs/erd.dbml) · [`docs/erd.mmd`](docs/erd.mmd) · [`docs/erd.svg`](docs/erd.svg)
+
+### High-Level System Architecture
+
+![System Architecture](docs/architecture.png)
+
+### JWT + RBAC Security Filter Chain Flow
+1. **Authentication:** Client submits credentials to `POST /api/v1/auth/login`; `AuthController` verifies BCrypt password hashes against `Users` and issues a signed stateless **JWT** containing `sub` (userId), `role` (`ROLE_DOCTOR` or `ROLE_PATIENT`), and `exp`.
+2. **Stateless Request Filtering:** Every protected REST call (and `/ws` STOMP handshake) passes through `CorsFilter` → `JwtAuthenticationFilter`, which validates the `Authorization: Bearer <JWT>` signature/expiry and populates `SecurityContextHolder`.
+3. **Role-Based Access Control (RBAC):** Spring Security enforces route-level rules and method-level `@PreAuthorize("hasRole('DOCTOR')")` / `@PreAuthorize("hasRole('PATIENT')")` checks, returning `401 Unauthorized` for missing/invalid tokens and `403 Forbidden` for cross-role access.
+
+### Entity-Relationship Diagram (ERD)
 
 ![ERD](docs/erd.png)
+
+### MongoDB Collections Summary
+
+| Collection | Key Fields & Indexes | Relationship Strategy (Reference vs. Embedded) |
+| :--- | :--- | :--- |
+| **`Users`** | `_id`, `email` *(unique)*, `passwordHash`, `fullName`, `role`, `isActive` | **Root Identity:** Referenced 1:1 by profile collections to isolate credentials from clinical data. |
+| **`DoctorProfiles`** | `_id`, `userId` *(unique)*, `licenseNumber` *(unique)*, `specialty`, `liveStatus` (`AVAILABLE`/`IN_CONSULTATION`/`OFFLINE`) | **Referenced (`userId`):** Keeps provider metadata and live status separate from auth records. |
+| **`PatientProfiles`** | `_id`, `userId` *(unique)*, `patientCode` *(unique)*, `bloodGroup`, `allergies[]`, `emergencyContact{}` | **Hybrid:** References `Users` 1:1; **embeds** `allergies` & `emergencyContact` as bounded per-patient subdocuments. |
+| **`AvailabilitySlots`** | `_id`, `doctorId`, `slotDate`, `startTime`, `endTime`, `isBooked`; **Unique:** `(doctorId, startTime, endTime)` | **Referenced (`doctorId`):** Enforces atomic conflict-free slot locking without mutating large doctor documents. |
+| **`Appointments`** | `_id`, `patientId`, `doctorId`, `slotId` *(unique)*, `startTime`, `endTime`, `status`; **Idx:** `(doctorId, startTime, endTime)` | **Referenced:** Connects `PatientProfiles`, `DoctorProfiles`, and `AvailabilitySlots` for fast overlap conflict queries. |
+| **`MedicalRecords`** | `_id`, `patientId`, `doctorId`, `appointmentId`, `visitDate`, `diagnosis`, `vitals{}`, `attachments[]`; **Idx:** `(patientId, visitDate)` | **Hybrid:** Top-level collection (referenced by `patientId`) to avoid 16MB doc limits; **embeds** point-in-time `vitals` snapshot. |
+| **`Prescriptions`** | `_id`, `patientId`, `doctorId`, `medicalRecordId`, `medicationName`, `state` (`Active`\|`Completed`\|`Expired`\|`Cancelled`) | **Referenced:** Decoupled from `MedicalRecords` so patients/doctors can filter and transition states independently. |
+| **`Notifications`** | `_id`, `userId`, `type`, `title`, `isRead`, `referenceId`; **TTL Index:** `createdAt` (90 days) | **Referenced (`userId`):** High-volume alert stream kept separate from `Users` with automatic TTL cleanup. |
+
+### Spring Boot Backend Package Structure
+Located under `backend/src/main/java/com/vitalsync/ehr/`:
+- `config/` — MongoDB auditing, CORS, OpenAPI/Swagger, and WebSocket STOMP broker configuration.
+- `controller/` — REST endpoints (`AuthController`, `DoctorController`, `AppointmentController`, `MedicalRecordController`, `PrescriptionController`).
+- `dto/` — Request/response records and Jakarta Bean Validation payloads.
+- `exception/` — Global `@RestControllerAdvice` handler and domain exceptions (e.g., `SlotConflictException` → `409 Conflict`).
+- `model/` — `@Document` entities, embedded subdocuments, and enums (`Role`, `PrescriptionState`, `AvailabilityStatus`).
+- `repository/` — `MongoRepository` interfaces with custom overlap and timeline queries.
+- `security/` — `SecurityFilterChain`, `JwtTokenProvider`, `JwtAuthenticationFilter`, and `UserDetailsServiceImpl`.
+- `service/` — Business logic, atomic appointment conflict detection, prescription state transitions, and timeline assembly.
+- `websocket/` — STOMP message publisher broadcasting live doctor availability to `/topic/availability`.
 
 ---
 

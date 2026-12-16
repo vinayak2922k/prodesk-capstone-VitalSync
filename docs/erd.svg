@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#11182E"/>
+    </linearGradient>
+    <linearGradient id="hdrTeal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="hdrViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <style>
+      .title { font: 800 24px 'Segoe UI', Inter, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 500 13px 'Segoe UI', Inter, sans-serif; fill: #94A3B8; }
+      .tbl { fill: #141D38; stroke: #2B3960; stroke-width: 1.5; rx: 12; }
+      .tbl-hdr-txt { font: 700 14px 'Segoe UI', Inter, sans-serif; fill: #FFFFFF; }
+      .col-txt { font: 500 12px 'Consolas', monospace; fill: #E2E8F0; }
+      .type-txt { font: 400 11px 'Consolas', monospace; fill: #94A3B8; }
+      .pk { font: 700 10px 'Segoe UI', sans-serif; fill: #2DD4BF; }
+      .fk { font: 700 10px 'Segoe UI', sans-serif; fill: #A78BFA; }
+      .uk { font: 700 10px 'Segoe UI', sans-serif; fill: #38BDF8; }
+      .rel { fill: none; stroke: #475569; stroke-width: 2; }
+      .rel-hi { fill: none; stroke: #14B8A6; stroke-width: 2; stroke-dasharray: 5,3; }
+      .rel-lbl { font: 600 11px 'Segoe UI', sans-serif; fill: #94A3B8; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="920" fill="url(#bgGrad)"/>
+  <text x="44" y="48" class="title">VitalSync — MongoDB Entity-Relationship Diagram (ERD)</text>
+  <text x="44" y="70" class="subtitle">8 Collections · Reference vs. Embedded Boundaries · Conflict-Free Slot Locking · Prescription Lifecycle Enum</text>
+
+  <!-- Relationship Connectors -->
+  <!-- Users -> DoctorProfiles -->
+  <path d="M 330 200 L 420 200" class="rel-hi"/>
+  <text x="348" y="192" class="rel-lbl">1 : 1</text>
+  <!-- Users -> PatientProfiles -->
+  <path d="M 200 320 L 200 410" class="rel-hi"/>
+  <text x="208" y="368" class="rel-lbl">1 : 1</text>
+  <!-- Users -> Notifications -->
+  <path d="M 140 320 L 140 650 L 760 650 L 760 620" class="rel"/>
+  <!-- DoctorProfiles -> AvailabilitySlots -->
+  <path d="M 700 185 L 780 185" class="rel-hi"/>
+  <text x="720" y="177" class="rel-lbl">1 : N</text>
+  <!-- DoctorProfiles -> Appointments -->
+  <path d="M 560 325 L 560 400" class="rel-hi"/>
+  <text x="568" y="365" class="rel-lbl">1 : N</text>
+  <!-- PatientProfiles -> Appointments -->
+  <path d="M 330 510 L 420 510" class="rel-hi"/>
+  <text x="352" y="502" class="rel-lbl">1 : N</text>
+  <!-- AvailabilitySlots -> Appointments -->
+  <path d="M 920 305 L 920 355 L 650 355 L 650 400" class="rel"/>
+  <!-- PatientProfiles -> MedicalRecords -->
+  <path d="M 200 620 L 200 690 L 420 690" class="rel"/>
+  <!-- Appointments -> MedicalRecords -->
+  <path d="M 560 605 L 560 655" class="rel"/>
+  <!-- MedicalRecords -> Prescriptions -->
+  <path d="M 700 765 L 780 765" class="rel-hi"/>
+  <text x="720" y="757" class="rel-lbl">1 : N</text>
+  <!-- DoctorProfiles -> Prescriptions -->
+  <path d="M 1060 220 L 1140 220 L 1140 765 L 1080 765" class="rel"/>
+
+  <!-- 1. Users -->
+  <g transform="translate(50, 110)">
+    <rect width="280" height="210" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrTeal)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">Users</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="uk">UK</text><text x="44" y="86" class="col-txt">email</text><text x="195" y="86" class="type-txt">String</text>
+    <text x="44" y="110" class="col-txt">passwordHash</text><text x="195" y="110" class="type-txt">String</text>
+    <text x="44" y="134" class="col-txt">fullName</text><text x="195" y="134" class="type-txt">String</text>
+    <text x="44" y="158" class="col-txt">role</text><text x="155" y="158" class="type-txt">DOCTOR|PATIENT</text>
+    <text x="44" y="182" class="col-txt">isActive / createdAt</text><text x="195" y="182" class="type-txt">Bool/Date</text>
+  </g>
+
+  <!-- 2. DoctorProfiles -->
+  <g transform="translate(420, 105)">
+    <rect width="280" height="220" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrTeal)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">DoctorProfiles</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">userId (unique)</text><text x="195" y="86" class="type-txt">ObjectId</text>
+    <text x="16" y="110" class="uk">UK</text><text x="44" y="110" class="col-txt">licenseNumber</text><text x="195" y="110" class="type-txt">String</text>
+    <text x="44" y="134" class="col-txt">specialty / dept</text><text x="195" y="134" class="type-txt">String</text>
+    <text x="44" y="158" class="col-txt">liveStatus</text><text x="150" y="158" class="type-txt">AVAIL|BUSY|OFF</text>
+    <text x="44" y="182" class="col-txt">consultationRoom</text><text x="195" y="182" class="type-txt">String</text>
+    <text x="44" y="204" class="col-txt">experienceYears</text><text x="195" y="204" class="type-txt">Int</text>
+  </g>
+
+  <!-- 3. AvailabilitySlots -->
+  <g transform="translate(780, 105)">
+    <rect width="280" height="200" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrViolet)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">AvailabilitySlots</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">doctorId</text><text x="195" y="86" class="type-txt">ObjectId</text>
+    <text x="44" y="110" class="col-txt">slotDate</text><text x="195" y="110" class="type-txt">Date</text>
+    <text x="44" y="134" class="col-txt">startTime / endTime</text><text x="195" y="134" class="type-txt">Timestamp</text>
+    <text x="44" y="158" class="col-txt">isBooked</text><text x="195" y="158" class="type-txt">Boolean</text>
+    <text x="16" y="182" class="uk">IDX</text><text x="44" y="182" class="type-txt">(doctorId, start, end) UNIQUE</text>
+  </g>
+
+  <!-- 4. PatientProfiles -->
+  <g transform="translate(50, 410)">
+    <rect width="280" height="210" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrTeal)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">PatientProfiles</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">userId (unique)</text><text x="195" y="86" class="type-txt">ObjectId</text>
+    <text x="16" y="110" class="uk">UK</text><text x="44" y="110" class="col-txt">patientCode</text><text x="195" y="110" class="type-txt">String</text>
+    <text x="44" y="134" class="col-txt">dateOfBirth / blood</text><text x="195" y="134" class="type-txt">Date/Str</text>
+    <text x="44" y="158" class="col-txt">allergies[]</text><text x="180" y="158" class="type-txt">Embedded</text>
+    <text x="44" y="182" class="col-txt">emergencyContact{}</text><text x="180" y="182" class="type-txt">Embedded</text>
+  </g>
+
+  <!-- 5. Appointments -->
+  <g transform="translate(420, 400)">
+    <rect width="280" height="205" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrViolet)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">Appointments</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">patientId / doctorId</text><text x="195" y="86" class="type-txt">ObjectId</text>
+    <text x="16" y="110" class="fk">FK</text><text x="44" y="110" class="col-txt">slotId (unique)</text><text x="195" y="110" class="type-txt">ObjectId</text>
+    <text x="44" y="134" class="col-txt">startTime / endTime</text><text x="195" y="134" class="type-txt">Timestamp</text>
+    <text x="44" y="158" class="col-txt">status</text><text x="135" y="158" class="type-txt">CONF|COMP|CANC</text>
+    <text x="16" y="182" class="uk">IDX</text><text x="44" y="182" class="type-txt">Overlap Conflict Check</text>
+  </g>
+
+  <!-- 6. Notifications -->
+  <g transform="translate(780, 410)">
+    <rect width="280" height="200" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrTeal)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">Notifications</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">userId</text><text x="195" y="86" class="type-txt">ObjectId</text>
+    <text x="44" y="110" class="col-txt">type / title / msg</text><text x="195" y="110" class="type-txt">Enum/Str</text>
+    <text x="44" y="134" class="col-txt">isRead</text><text x="195" y="134" class="type-txt">Boolean</text>
+    <text x="44" y="158" class="col-txt">referenceId</text><text x="195" y="158" class="type-txt">ObjectId</text>
+    <text x="16" y="182" class="uk">TTL</text><text x="44" y="182" class="type-txt">createdAt (90d expire)</text>
+  </g>
+
+  <!-- 7. MedicalRecords -->
+  <g transform="translate(420, 655)">
+    <rect width="280" height="220" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L268,0 Q280,0 280,12 L280,38 L0,38 Z" fill="url(#hdrTeal)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">MedicalRecords (Timeline)</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="195" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">patientId / doctorId</text><text x="195" y="86" class="type-txt">ObjectId</text>
+    <text x="16" y="110" class="fk">FK</text><text x="44" y="110" class="col-txt">appointmentId</text><text x="195" y="110" class="type-txt">ObjectId</text>
+    <text x="44" y="134" class="col-txt">visitDate</text><text x="195" y="134" class="type-txt">Timestamp</text>
+    <text x="44" y="158" class="col-txt">diagnosis / notes</text><text x="195" y="158" class="type-txt">String</text>
+    <text x="44" y="182" class="col-txt">vitals{}</text><text x="180" y="182" class="type-txt">Embedded</text>
+    <text x="44" y="204" class="col-txt">attachments[]</text><text x="180" y="204" class="type-txt">Embedded</text>
+  </g>
+
+  <!-- 8. Prescriptions -->
+  <g transform="translate(780, 655)">
+    <rect width="300" height="220" class="tbl"/>
+    <path d="M0,12 Q0,0 12,0 L288,0 Q300,0 300,12 L300,38 L0,38 Z" fill="url(#hdrViolet)"/>
+    <text x="16" y="24" class="tbl-hdr-txt">Prescriptions</text>
+    <text x="16" y="62" class="pk">PK</text><text x="44" y="62" class="col-txt">_id</text><text x="215" y="62" class="type-txt">ObjectId</text>
+    <text x="16" y="86" class="fk">FK</text><text x="44" y="86" class="col-txt">patientId / doctorId</text><text x="215" y="86" class="type-txt">ObjectId</text>
+    <text x="16" y="110" class="fk">FK</text><text x="44" y="110" class="col-txt">medicalRecordId</text><text x="215" y="110" class="type-txt">ObjectId</text>
+    <text x="44" y="134" class="col-txt">medicationName</text><text x="215" y="134" class="type-txt">String</text>
+    <text x="44" y="158" class="col-txt">dosage / frequency</text><text x="215" y="158" class="type-txt">String</text>
+    <text x="44" y="182" class="col-txt">startDate / endDate</text><text x="215" y="182" class="type-txt">Date</text>
+    <text x="44" y="204" class="col-txt">state</text><text x="112" y="204" class="pk">Active|Completed|Expired|Cancelled</text>
+  </g>
+</svg>

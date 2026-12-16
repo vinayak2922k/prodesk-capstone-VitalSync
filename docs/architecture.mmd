@@ -1,0 +1,46 @@
+flowchart LR
+    subgraph Client["Frontend — React 18 + Vite (Vercel)"]
+        UI["React Pages & Glass UI\n(Doctor / Patient Portals)"]
+        Store["Zustand Store\n(JWT Token, Role, Live Status)"]
+        HTTP["Axios / Fetch Client\n(Authorization: Bearer JWT)"]
+        STOMP_C["STOMP.js WebSocket Client\n(/ws -> /topic/availability)"]
+        UI --> Store
+        Store --> HTTP
+        Store --> STOMP_C
+    end
+
+    subgraph Backend["Backend — Java 21 + Spring Boot 3 (Render)"]
+        subgraph Sec["Spring Security Filter Chain"]
+            Cors["CORS & Exception Filter"]
+            JwtFilter["JwtAuthenticationFilter\n(Validate Signature, Expiry, Claims)"]
+            Rbac["AuthorizationFilter (RBAC)\n(@PreAuthorize ROLE_DOCTOR / ROLE_PATIENT)"]
+            Cors --> JwtFilter --> Rbac
+        end
+
+        subgraph Web["API & Real-Time Layer"]
+            AuthCtrl["AuthController\n(/api/v1/auth/**)"]
+            ApiCtrl["Domain REST Controllers\n(Appointments, Records, Prescriptions, Doctors)"]
+            WsBroker["STOMP WebSocket Broker\n(/ws, /app, /topic/availability)"]
+        end
+
+        subgraph Biz["Service & Persistence Layer"]
+            Svc["Service Layer\n(Conflict Detection, Rx State Machine, Timeline)"]
+            Repo["Spring Data MongoDB Repositories"]
+            Svc --> Repo
+        end
+
+        Rbac --> AuthCtrl
+        Rbac --> ApiCtrl
+        JwtFilter -. "Handshake Auth" .-> WsBroker
+        AuthCtrl --> Svc
+        ApiCtrl --> Svc
+        Svc -- "Broadcast Status" --> WsBroker
+    end
+
+    subgraph DB["Database — MongoDB Atlas"]
+        Mongo[("MongoDB Cluster\nUsers · DoctorProfiles · PatientProfiles\nAppointments · AvailabilitySlots\nMedicalRecords · Prescriptions · Notifications")]
+    end
+
+    HTTP -- "HTTPS REST + Bearer JWT" --> Cors
+    STOMP_C <-- "WSS STOMP Frames" --> WsBroker
+    Repo -- "TLS / MongoDB Wire Protocol" --> Mongo

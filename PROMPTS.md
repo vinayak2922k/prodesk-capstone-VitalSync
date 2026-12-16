@@ -95,3 +95,37 @@ RULES
 - Finish with a summary and git commit command (message: "design: add UI/UX wireframes and design system").
 - Give me a short checklist for building the Figma file from these screens and making the link public.
 ```
+
+---
+
+## Module 3 — System Architecture & MongoDB ERD
+
+**Date:** 2026-12-16  
+**Role:** Principal Software Architect  
+**Scope:** Module 3 only (MongoDB data model, ERD exports, high-level system architecture, JWT + RBAC flow, and README updates — no functional application code).
+
+### Prompt
+
+```text
+ROLE
+You are a Principal Software Architect. I'm continuing the VitalSync capstone blueprint (prodesk-capstone-vitalsync, Healthcare EHR dashboard, Fullstack track, Java 21 + Spring Boot 3 + Spring Data MongoDB + React). Modules 1 (PRD README) and 2 (wireframes) are done. Today is Module 3 only: System architecture and ERD. Do NOT write functional application code.
+
+TASKS
+1. Design the MongoDB data model with at least these collections: Users, DoctorProfiles, PatientProfiles, Appointments, MedicalRecords (timeline entries), Prescriptions, AvailabilitySlots, Notifications.
+   For each: fields, types, required/unique, indexes, and relationships (reference vs embedded, with a one-line reason). Include appointment conflict-detection support and prescription state enum (Active, Completed, Expired, Cancelled).
+2. Output the ERD in these forms:
+   - /docs/erd.dbml (ready to paste into dbdiagram.io)
+   - /docs/erd.mmd (Mermaid ER diagram)
+   - /docs/erd.svg, plus a PNG export (/docs/erd.png) if tooling allows
+3. Create a high-level system architecture diagram: React -> Spring Boot (REST + WebSocket/STOMP) -> MongoDB Atlas, showing the JWT auth flow and role-based security filter chain. Save as /docs/architecture.mmd and an exported image /docs/architecture.png.
+4. Update README.md:
+   - Embed erd.png and architecture.png
+   - Add the Spring Boot package structure (controller, service, repository, model, dto, config, security, exception)
+   - Add a short JWT + RBAC flow explanation
+   - Add a collections summary table
+5. Append this prompt to PROMPTS.md.
+
+RULES
+- Diagrams and docs only.
+- Finish with a summary, the git commit command (message: "docs: add ERD and system architecture diagrams"), and a final submission checklist: public repo link, Figma public link pasted in README, ERD image embedded, 3+ viewports present.
+```
